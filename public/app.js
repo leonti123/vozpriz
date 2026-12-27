@@ -86,13 +86,13 @@ function paintGoods(){
  $('#none').hidden=!!data.length
  html('.gallery',data.slice(0,limit).map(g=>'<button class="card'+(g.out?' out':'')+'" data-order="'+g.id+'" data-card="'+g.id+'"><img src="'+esc(pic(g.images[0]))+'" width="360" height="480" alt="'+esc(g.title)+'" loading="lazy"><strong>'+esc(g.title)+'</strong><small>'+esc(g.out?say('out'):g.note)+'</small><span>'+priceOf(g)+'<i aria-hidden="true">'+g.colors.map(c=>'<b style="background:'+esc(c)+'"></b>').join('')+'</i>'+ARROW+'</span></button>').join(''))
  $('#more').hidden=data.length<=8
- $('#more').textContent=limit>=data.length?'Свернуть подборку':'Показать ещё '+(data.length-limit)
+ $('#more').textContent=limit>=data.length?'Свернуть подборку':'Показать ещё '+Math.min(12,data.length-limit)
 }
 $('#more').onclick=()=>{
- const opening=limit===8
- limit=opening?Infinity:8
+ const from=limit,all=$('#more').textContent==='Свернуть подборку'
+ limit=all?8:limit+12
  paintGoods()
- if(opening)$('.card:nth-child(9)')?.focus({preventScroll:true});else $('#tabs').scrollIntoView()
+ if(all)$('#tabs').scrollIntoView();else $('.card:nth-child('+(from+1)+')')?.focus({preventScroll:true})
 }
 budget.onchange=()=>{limit=8;paintGoods()}
 $('#clear').onclick=()=>{budget.value='0';budget.onchange();budget.focus()}
@@ -367,6 +367,7 @@ function showPrize(text,instant){
  const i=site.prizes.findIndex(p=>full(p)===text),n=site.prizes.length
  if(i>=0)angle+=(instant||calm.matches?0:360*6)+((-i*360/n-angle)%360+360)%360
  const r=$('#rotor')
+ if(!instant&&$('.fortune').getBoundingClientRect().top<0)$('.fortune').scrollIntoView({block:'start',behavior:calm.matches?'auto':'smooth'})
  r.style.transition=instant||calm.matches?'none':'transform 5s cubic-bezier(.12,.72,.1,1)'
  r.style.transform='rotate('+angle+'deg)'
  return new Promise(ok=>setTimeout(()=>{$('#prize strong').textContent=text;$('#prize').hidden=false;luck.hidden=true;ok()},instant||calm.matches?0:5100))

@@ -17,7 +17,7 @@ add(193,'Ёлочка и алые сердца',0,'Немного любви и 
 const names=new Map(Object.entries(old.items).map(([k,v])=>[+k,v])),price=s=>+s.replace(/\D/g,'')||0
 const catsOf=id=>Object.entries(old.sections).filter(([k,l])=>k!=='Все'&&l.includes(id)).map(([k])=>k)
 const AGE=[178,73,122],PHRASE=[178,92,164,48,81,40,49,77,44,153,71,88,3,120,122,4,85,7,46]
-const base=(id,extra={})=>{const [n,p,g]=names.get(id),h=old.hues[id];add(id,n,price(p),extra.note??(h?h[0]:''),extra.text??(old.photos[id]||''),g,extra.cats??catsOf(id),extra.colors??(h?h[1].split(' '):[]),extra.images??(old.photos[id]?[id]:[]),{age:extra.age??(AGE.includes(id)||g==='Цифры'),phrase:PHRASE.includes(id)});names.delete(id)}
+const base=(id,extra={})=>{const [n,p,g]=names.get(id),h=old.hues[id];add(id,n,extra.price??price(p),extra.note??(h?h[0]:''),extra.text??(old.photos[id]||''),g,extra.cats??catsOf(id),extra.colors??(h?h[1].split(' '):[]),extra.images??(old.photos[id]?[id]:[]),{age:extra.age??(AGE.includes(id)||g==='Цифры'),phrase:PHRASE.includes(id)});names.delete(id)}
 const first=old.sections['Все']
 for(const id of first.slice(0,4))base(id)
 // С ценой из декабрьских записей
@@ -30,7 +30,7 @@ add(200,'Единорог и цифра',6500,'Единорог, цифра и �
 add(198,'Бабочка и цифра',4250,'Бабочка и цифра','Розовая бабочка с золотом, кремовая цифра с бусинами, розовые и молочные шары.',K,[BD],['ecc3c5','efe3cd','c9a24b'],[198],{age:1})
 for(const id of first.slice(9,16))base(id)
 add(194,'Медвежонок со звездой',3500,'Мишка и фонтан из шаров','Мишка в полосатых штанах и фонтан из голубых, белых, оливковых и шоколадных шаров.',K,[BD],['86a9cb','5f3a27','aeb3a0'],[194])
-base(140,{note:'Самосвал и цифра',text:'Самосвал, оранжевая цифра и шары в оранжевой, голубой и салатовой гамме.',cats:[BD],colors:['ea7a2a','8fb0cd','a7cf5b'],images:[195],age:true})
+base(140,{price:4650,note:'Самосвал и цифра',text:'Самосвал, оранжевая цифра и шары в оранжевой, голубой и салатовой гамме.',cats:[BD],colors:['ea7a2a','8fb0cd','a7cf5b'],images:[195],age:true})
 add(196,'Самолётик и цифра',4300,'Самолёт и цифра','Голубой самолёт, кремовая цифра и шары в пудрово-голубой гамме.',K,[BD],['7ea3bd','efe5d8','cfc3b4'],[196],{age:1})
 base(125,{note:'Русалочка и морской конёк',text:'Русалочка, мятный морской конёк, розовые и прозрачные шары.',cats:[BD],colors:['a98cc4','9fd3bd','f0c9cc'],images:[214]})
 for(const id of first.slice(16))if(names.has(id))base(id)
