@@ -31,6 +31,8 @@ const complete=data=>({...structuredClone(base),...data})
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const EMPTY='img/logo.webp'
 const pic=k=>!k?EMPTY:k.startsWith('up:')?photos.get(k)?.url||EMPTY:k.startsWith('/api/photo/')?k:'img/'+k+'.webp'
+// Лёгкие копии для карточек есть у исходных фото. Загруженные мастером показываем как есть
+const small=k=>k&&!k.startsWith('up:')&&!k.startsWith('/')?'img/s/'+k+'.webp':pic(k)
 const link=url=>/^https:\/\/[^\s"<>]+$/i.test(url||'')
 const good=id=>site.goods.find(g=>g.id===Number(id))
 const money=n=>n.toLocaleString('ru-RU')+' ₽'
@@ -84,7 +86,7 @@ function paintGoods(){
  if(top)data.sort((a,b)=>a.price-b.price)
  $('#result').textContent='Найдено работ — '+data.length
  $('#none').hidden=!!data.length
- html('.gallery',data.slice(0,limit).map(g=>'<button class="card'+(g.out?' out':'')+'" data-order="'+g.id+'" data-card="'+g.id+'"><img src="'+esc(pic(g.images[0]))+'" width="360" height="480" alt="'+esc(g.title)+'" loading="lazy"><strong>'+esc(g.title)+'</strong><small>'+esc(g.out?say('out'):g.note)+'</small><span>'+priceOf(g)+'<i aria-hidden="true">'+g.colors.map(c=>'<b style="background:'+esc(c)+'"></b>').join('')+'</i>'+ARROW+'</span></button>').join(''))
+ html('.gallery',data.slice(0,limit).map(g=>'<button class="card'+(g.out?' out':'')+'" data-order="'+g.id+'" data-card="'+g.id+'"><img src="'+esc(small(g.images[0]))+'" width="360" height="480" alt="'+esc(g.title)+'" loading="lazy"><strong>'+esc(g.title)+'</strong><small>'+esc(g.out?say('out'):g.note)+'</small><span>'+priceOf(g)+'<i aria-hidden="true">'+g.colors.map(c=>'<b style="background:'+esc(c)+'"></b>').join('')+'</i>'+ARROW+'</span></button>').join(''))
  $('#more').hidden=data.length<=8
  $('#more').textContent=limit>=data.length?'Свернуть подборку':'Показать ещё '+Math.min(12,data.length-limit)
 }
@@ -109,7 +111,7 @@ let zone=0
 const zones=()=>site.zones.filter(z=>!z.hidden)
 function paintZones(){
  const list=zones()
- html('.stack',list.map((z,i)=>'<button class="snap" data-zone="'+i+'"><img src="'+esc(pic(z.image))+'" alt="'+esc(z.title)+'" loading="lazy"><span>'+esc(z.title)+'</span></button>').join(''))
+ html('.stack',list.map((z,i)=>'<button class="snap" data-zone="'+i+'"><img src="'+esc(small(z.image))+'" alt="'+esc(z.title)+'" loading="lazy"><span>'+esc(z.title)+'</span></button>').join(''))
  turnZone(Math.min(zone,Math.max(0,list.length-1)))
 }
 function turnZone(i){
@@ -470,7 +472,7 @@ function openMaster(){
  if(window.masterMode||location.hash!=='#master')return
  window.masterMode=true
  const css=document.createElement('link'),js=document.createElement('script')
- css.rel='stylesheet';css.href='master.css?v=1';js.src='master.js?v=1'
+ css.rel='stylesheet';css.href='master.css?v=1';js.src='master.js?v=2'
  js.onerror=()=>{window.masterMode=false}
  document.head.append(css,js)
 }

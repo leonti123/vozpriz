@@ -323,7 +323,7 @@ async function stamp(key,done){
 }
 
 /* Разделы панели */
-const thumb=k=>el('img',{class:'mThumb',src:pic(k),alt:'',loading:'lazy'})
+const thumb=k=>el('img',{class:'mThumb',src:small(k),onerror(){this.onerror=null;this.src=pic(k)},alt:'',loading:'lazy'})
 const STATES=[['on','На сайте'],['out','Нет в наличии'],['hidden','Скрыт']]
 const stateOf=g=>g.hidden?'hidden':g.out?'out':'on'
 const setState=(g,v)=>{g.hidden=v==='hidden';g.out=v==='out'}
