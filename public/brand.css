@@ -149,3 +149,13 @@ footer .wrap{gap:20px}footer .legal{flex-direction:row;justify-content:center;ga
 @media(min-width:1181px){.bar{font-size:13.5px;gap:20px}.bar .phone{font-size:16px}nav{gap:clamp(11px,1.25vw,20px)}}
 @media(max-width:760px){.torn{width:86px}.zoneGrid{padding-top:96px}.card>span{font-size:clamp(11.5px,3.3vw,15px)}.card>span i{display:var(--dots,inline-flex)}.card>span i b:nth-child(n+3){display:none}.bows img{width:34px}.luck h2{white-space:normal}}
 @media(min-width:941px) and (max-width:1180px){nav a{white-space:nowrap}nav a[href="#contacts"]{display:none}.bar .phone,.signature b{white-space:nowrap}.bar{gap:16px;font-size:13px}.bar .phone{font-size:14.5px}}
+/* Кнопка колеса поверх страницы */
+#spinNow{position:fixed;right:22px;bottom:22px;z-index:20;display:flex;align-items:center;gap:11px;padding:6px 20px 6px 6px;border-radius:40px;background:var(--berry);color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 24px #3a071555;border:2px solid #fff}
+#spinNow[hidden]{display:none}
+#spinNow svg{width:46px;height:46px;flex:none}
+.mini-wheel{transform-origin:24px 24px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(hover:hover){#spinNow:hover .mini-wheel{animation-duration:3s}}
+@media(prefers-reduced-motion:reduce){.mini-wheel{animation:none}}
+@media(max-width:760px){#spinNow{right:12px;bottom:12px;padding:4px 15px 4px 4px;font-size:13px;gap:8px}#spinNow svg{width:40px;height:40px}}
+@media(max-width:760px){#spinNow{padding:3px;border-width:0;background:#fff}#spinNow svg{width:50px;height:50px}#spinNow span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

@@ -370,8 +370,14 @@ function showPrize(text,instant){
  if(!instant&&$('.fortune').getBoundingClientRect().top<0)$('.fortune').scrollIntoView({block:'start',behavior:calm.matches?'auto':'smooth'})
  r.style.transition=instant||calm.matches?'none':'transform 5s cubic-bezier(.12,.72,.1,1)'
  r.style.transform='rotate('+angle+'deg)'
- return new Promise(ok=>setTimeout(()=>{$('#prize strong').textContent=text;$('#prize').hidden=false;luck.hidden=true;ok()},instant||calm.matches?0:5100))
+ return new Promise(ok=>setTimeout(()=>{$('#prize strong').textContent=text;$('#prize').hidden=false;luck.hidden=true;paintBadge();ok()},instant||calm.matches?0:5100))
 }
+// Кнопка колеса поверх страницы. Прячется у самого колеса, в подвале и после выигрыша
+const badge=$('#spinNow'),near=new Set
+const paintBadge=()=>{badge.hidden=!!window.masterMode||!$('#prize').hidden||$('#wheel').hidden||scrollY<innerHeight*.6||near.size>0}
+const watch=new IntersectionObserver(list=>{for(const e of list)near[e.isIntersecting?'add':'delete'](e.target);paintBadge()})
+watch.observe($('#wheel'));watch.observe($('#contacts'))
+addEventListener('scroll',paintBadge,{passive:true})
 const full=p=>p.title+(p.small?' '+p.small:'')
 luck.onsubmit=async e=>{
  e.preventDefault()
