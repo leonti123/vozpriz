@@ -148,3 +148,4 @@ footer .wrap{gap:20px}footer .legal{flex-direction:row;justify-content:center;ga
 @media(min-width:761px){#tabs{gap:8px}#tabs button{padding-inline:15px;font-size:14px}.torn{width:min(21vw,300px)}.zoneGrid{padding-bottom:120px}.luck h2{font-size:clamp(25px,2.7vw,38px)}}
 @media(min-width:1181px){.bar{font-size:13.5px;gap:20px}.bar .phone{font-size:16px}nav{gap:clamp(11px,1.25vw,20px)}}
 @media(max-width:760px){.torn{width:86px}.zoneGrid{padding-top:96px}.card>span{font-size:clamp(11.5px,3.3vw,15px)}.card>span i{display:var(--dots,inline-flex)}.card>span i b:nth-child(n+3){display:none}.bows img{width:34px}.luck h2{white-space:normal}}
+@media(min-width:941px) and (max-width:1180px){nav a{white-space:nowrap}nav a[href="#contacts"]{display:none}.bar .phone,.signature b{white-space:nowrap}.bar{gap:16px;font-size:13px}.bar .phone{font-size:14.5px}}
