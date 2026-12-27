@@ -1,0 +1,8 @@
+.legalPage{font-size:16px;line-height:1.65}
+.legalPage main{width:min(100%,800px);margin:0 auto;padding:clamp(20px,5vw,56px);background:#fff;min-height:100vh;overflow-wrap:anywhere}
+.legalPage h1{font-size:clamp(25px,4vw,38px);margin:24px 0 8px;line-height:1.15}
+.legalPage h2{font-size:22px;margin:32px 0 10px;text-transform:none}
+.legalPage p{margin:12px 0}
+.legalPage a{text-decoration:underline;text-underline-offset:3px;color:var(--berry)}
+.legalPage small{color:#66515a}
+.legalLinks{display:flex;flex-wrap:wrap;gap:12px 22px;margin:30px 0 0;border-top:1px solid var(--line);padding-top:20px}

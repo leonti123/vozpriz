@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#7e1336">
+<meta name="description" content="Интернет-магазин воздушных шаров в Череповце. Композиции на день рождения и выписку, букеты, боксы и фотозоны. Доставка по городу 24/7.">
+<title>Воздушные признания • Шары и фотозоны в Череповце</title>
+<link rel="icon" href="img/logo.webp">
+<link rel="preload" href="fonts/montserrat-alternates-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gogol.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="brand.css?v=1">
+<script src="early.js?v=1"></script>
+<script defer src="data.js?v=1"></script>
+<script defer src="app.js?v=1"></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="heart" viewBox="0 0 32 30"><path d="M16 28C12 25 1 17 1 10C1 1 11-2 16 6C21-2 31 1 31 10C31 17 20 25 16 28Z"/></symbol>
+<symbol id="flower" viewBox="0 0 44 44"><path d="M13 13C12 0 32 0 31 13C44 9 47 28 35 28C42 39 25 46 22 35C17 47 2 38 9 28C-4 27 1 9 13 13Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M6 3H4Q2 3 3 8Q6 18 16 21Q21 22 21 20V17L16 14L14 16Q10 15 8 10L10 8L7 3Z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4 14 4 10A8 8 0 0 1 20 10Q20 14 12 22Z"/><circle cx="12" cy="10" r="3"/></symbol>
+</svg>
+<div class="demo" id="banner" data-panel="look" hidden></div>
+<header><div class="wrap bar">
+<a class="signature" href="#top"><img src="img/logo.webp" alt="Воздушные признания" width="74" height="74"><span><b data-t="brand.kind">Интернет-магазин шаров</b><small><svg class="ico"><use href="#pin"/></svg><i data-t="brand.city">Череповец</i></small></span></a>
+<nav id="menu"><a href="#sets" data-t="nav.sets">Каталог</a><a href="#zones" data-t="nav.zones">Фотозоны</a><a href="#idea" data-t="nav.idea">Своя идея</a><a href="#wheel" data-t="nav.wheel">Колесо удачи</a><a href="#about" data-t="nav.about">Обо мне</a><a href="#delivery" data-t="nav.delivery">Доставка</a><a href="#contacts" data-t="nav.contacts">Контакты</a></nav>
+<a class="phone tel" data-panel="contacts" href="#contacts"><svg class="ico"><use href="#phone"/></svg><span></span></a>
+<button id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</div></header>
+<main>
+<section class="hero">
+<div class="edge"></div>
+<div class="spread wrap">
+<svg aria-hidden="true" class="cut h1"><use href="#heart"/></svg><svg aria-hidden="true" class="cut h2"><use href="#heart"/></svg><svg aria-hidden="true" class="cut h3"><use href="#heart"/></svg>
+<svg aria-hidden="true" class="cut f1"><use href="#flower"/></svg><svg aria-hidden="true" class="cut f2"><use href="#flower"/></svg>
+<div class="intro">
+<img class="word" src="img/mark.webp" width="900" height="481" alt="Воздушные признания, студия аэродизайна">
+<h1 data-t="hero.title">Шары и фотозоны в Череповце</h1>
+<p data-t="hero.text">Соберу композицию в любимых оттенках,
+добавлю имя, цифру и ваше пожелание.</p>
+<div class="actions"><a href="#sets" class="btn"><span data-t="hero.button">Выбрать шары</span> <svg class="ico"><use href="#arrow"/></svg></a>
+<button class="sub" data-order="own" data-t="hero.idea">Придумать свою</button></div>
+</div>
+<div class="art">
+<button class="print" id="heroCard">
+<img data-img="hero" src="img/178.webp" width="1080" height="1439" fetchpriority="high" alt="">
+<span><em></em><b></b><svg class="ico"><use href="#arrow"/></svg></span>
+</button>
+<svg aria-hidden="true" class="cut pin"><use href="#heart"/></svg>
+</div>
+</div>
+</section>
+<div class="perks"><div class="wrap"><span data-t="perks.1">Своя надпись на шаре</span><svg><use href="#heart"/></svg><span data-t="perks.2">Фото перед отправкой</span><svg><use href="#heart"/></svg><span data-t="perks.3">Доставка по городу 24/7</span></div></div>
+<div id="parts">
+<section class="wrap section" id="sets">
+<h2><span data-t="sets.title">Шары для</span> <em data-t="sets.script">вашего праздника</em></h2>
+<p class="center" data-t="sets.text">Выберите повод и бюджет. В каждом наборе можно поменять оттенки.</p>
+<div id="tabs" role="group" aria-label="Подборки"></div>
+<div class="filters">
+<span id="result" aria-live="polite"></span>
+<label><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7h6m4 0h10M2 17h12m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg><select id="budget" aria-label="Бюджет на композицию"><option value="0">Любой бюджет</option><option value="2000">До 2 000 ₽</option><option value="3500">До 3 500 ₽</option><option value="5000">До 5 000 ₽</option><option value="7000">До 7 000 ₽</option></select></label>
+</div>
+<div id="none" hidden><p data-t="sets.none">В этой подборке нет работ в пределах бюджета.</p><button class="sub" id="clear">Снять ограничение по цене</button></div>
+<div class="gallery"></div>
+<button class="outline" id="more"></button>
+<details id="price"><summary><b data-t="price.title">Весь прайс студии</b><span data-t="price.text">От отдельных шаров до готовых наборов</span></summary>
+<div class="lookup"><label>Поиск по названию<input type="search" id="search" placeholder="Например, карета"></label>
+<label>Раздел<select id="kind"></select></label></div>
+<div id="count" aria-live="polite"></div><div id="rows"></div></details>
+</section>
+<section id="zones">
+<img class="torn a" src="img/torn1.webp" alt=""><img class="torn b" src="img/torn2.webp" alt="">
+<div class="wrap zoneGrid">
+<h2><span data-t="zones.title">Фотозоны</span> <em data-t="zones.script">из шаров</em></h2>
+<div class="stack"></div>
+<div class="story">
+<div class="turn"><button id="prev" aria-label="Предыдущий пример"><svg class="ico"><use href="#arrow"/></svg></button><span></span><button id="nextZone" aria-label="Следующий пример"><svg class="ico"><use href="#arrow"/></svg></button></div>
+<div aria-live="polite" data-panel="zones"><h3></h3><p></p></div>
+<button class="btn" id="zoneOrder"><span data-t="zones.button">Обсудить фотозону</span> <svg class="ico"><use href="#arrow"/></svg></button>
+<small data-t="zones.note">Рассчитаю стоимость по размеру площадки и составу.</small>
+</div>
+</div>
+</section>
+<section id="idea" class="section"><div class="wrap ideaBox">
+<img class="balloons" src="img/balloons.webp" alt="">
+<div><h2><span data-t="idea.title">Своя</span> <em data-t="idea.script">композиция</em></h2>
+<p data-t="idea.text">Ответьте на четыре вопроса, и я предложу варианты под ваш повод и бюджет.</p>
+<h3 data-t="quiz.q1">Для какого события подобрать воздушную композицию?</h3>
+<div class="chips" id="starts" data-panel="quiz"></div></div>
+</div></section>
+<section id="wheel" class="section"><div class="wrap wheelGrid">
+<div class="fortune"><svg id="disc" viewBox="0 0 460 520" role="img" aria-label="Колесо с подарками"></svg></div>
+<div class="luck">
+<h2><svg><use href="#flower"/></svg><span data-t="wheel.title">Колесо удачи</span><svg><use href="#flower"/></svg></h2>
+<p data-t="wheel.text">Крутите и получите подарок к заказу. Одна попытка на один номер телефона.</p>
+<form id="luck" novalidate>
+<label>Имя<input name="person" autocomplete="given-name" maxlength="45" required></label>
+<label>Телефон<input name="phone" type="tel" autocomplete="tel" maxlength="22" placeholder="+7 900 000-00-00" required></label>
+<input type="text" name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="consent"><input type="checkbox" name="agree" required><span>Согласен на <a href="/consent.html" target="_blank">обработку персональных данных</a></span></label>
+<button class="btn" id="spin"><span data-t="wheel.button">Крутить колесо</span></button>
+<div role="alert" class="error" id="luckError"></div>
+</form>
+<div id="prize" hidden aria-live="polite"><small data-t="wheel.won">Ваш подарок</small><strong></strong><p data-t="wheel.after">Он уже записан за вашим номером. Я учту его, когда вы оформите заказ.</p><a class="btn" href="#sets"><span data-t="wheel.next">Выбрать шары</span></a></div>
+</div>
+</div></section>
+<section class="studio" id="about"><div class="wrap profile">
+<div class="portrait"><img data-img="about" src="img/katya.webp" width="950" height="1425" alt="Катя с красным шаром в форме сердца" loading="lazy"></div>
+<div><h2 data-t="about.title">Привет, я Катя!</h2><p data-t="about.text">«Воздушные признания» — моя домашняя студия в Череповце. Я занимаюсь аэродизайном больше пяти лет. Люблю придумывать детали под конкретного человека. Для малышки это может быть карета с золотыми колёсами, а для мамы — несколько слов на прозрачном шаре.</p><p data-t="about.text2">Подберу оттенки, ленты, бантики и даже грузики в тон. Перед отправкой пришлю фото готовой композиции.</p>
+<button class="sub" data-order="own"><span data-t="about.button">Обсудить свою идею</span> <svg class="ico"><use href="#arrow"/></svg></button></div>
+</div></section>
+<section class="section wrap" id="reviews"><h2 class="bows"><img src="img/bow.webp" alt="" width="70" height="75"><span data-t="reviews.title">Отзывы</span><img src="img/bow.webp" alt="" width="70" height="75"></h2><p class="center" data-t="reviews.text">Что пишут после праздника</p><div class="quotes" data-panel="reviews"></div>
+<a class="sub source" target="_blank" rel="noopener"><span data-t="reviews.link">Читать в обсуждении ВК</span> ↗</a></section>
+<section id="delivery" class="section"><div class="wrap info">
+<div class="mail" data-panel="delivery">
+<div class="stamp"><img src="img/logo.webp" alt="" width="68" height="68"></div>
+<h2 data-t="delivery.title">Доставка</h2><p data-t="delivery.text">По Череповцу круглосуточно.
+Принимаю заказы с 10:00 до 20:00.</p>
+<label>Куда привезти?<select id="place"></select></label>
+<div class="periods" role="group" aria-label="Время доставки"><button aria-pressed="true">Днём <small>9:00 – 21:00</small></button><button aria-pressed="false">Ночью <small>21:00 – 9:00</small></button></div>
+<div class="cost" aria-live="polite"><span></span><strong></strong></div>
+<p class="terms"></p>
+<button class="btn" id="ship"><span data-t="delivery.button">Обсудить заказ</span> <svg class="ico"><use href="#arrow"/></svg></button>
+</div>
+<div id="answers"><h2 data-t="faq.title">Частые вопросы</h2><div id="faq" data-panel="faq"></div></div>
+</div></section>
+</div>
+</main>
+<footer id="contacts"><div class="wrap"><a href="#top"><img src="img/logo.webp" alt="Воздушные признания, наверх" width="104" height="104"></a>
+<div class="who"><b data-t="contacts.name">Екатерина Потахина</b><small data-t="contacts.kind">Интернет-магазин воздушных шаров</small><small id="hours" data-panel="contacts"></small></div>
+<div class="where" data-panel="contacts"><small data-t="contacts.pickup">Самовывоз по договорённости</small><a id="map" target="_blank" rel="noopener"></a></div>
+<div class="talk" data-panel="contacts"><a class="tel"><span></span></a><div id="links"></div></div>
+</div><div class="wrap legal"><a href="/privacy.html">Обработка данных</a><a href="#master">Вход для мастера</a></div></footer>
+<dialog id="order" aria-labelledby="title">
+<button class="close" aria-label="Закрыть">×</button>
+<div class="inside">
+<div id="picture"></div>
+<div class="sheet">
+<h2 id="title"></h2><div id="sum"></div>
+<form id="request" novalidate>
+<div id="first">
+<div id="desc"></div>
+<div id="event" hidden><label>Повод<input name="occasion" maxlength="60" placeholder="Например, гендер-пати"></label>
+<label>Где будет праздник?<input name="venue" maxlength="80" placeholder="Дома, в кафе или на улице"></label>
+<label>Размер места для фото<input name="space" maxlength="48" placeholder="Например, стена шириной 3 м"></label></div>
+<label id="num">Цифра на праздник<input name="age" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="Например, 3"></label>
+<fieldset id="colors"><legend>Цветовая гамма</legend></fieldset>
+<label id="custom" hidden>Ваши оттенки<input name="palette" maxlength="70" placeholder="Например, молочный и персиковый"></label>
+<label id="insc">Пожелание для надписи<input name="phrase" maxlength="80" placeholder="Например, София, с днём рождения!"></label>
+<div id="time"><label>Дата праздника<input name="date" type="date"></label>
+<label>Получение<select name="area"></select></label>
+<label id="when">Время доставки<select name="period"><option value="day">С 9:00 до 21:00</option><option value="night">С 21:00 до 9:00</option></select></label><p id="rate" aria-live="polite"></p></div>
+<p class="note"></p>
+<button class="btn" type="button" id="next">К контактам <svg class="ico"><use href="#arrow"/></svg></button>
+</div>
+<div id="quiz" hidden>
+<div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div data-q="1"><h3 data-ask="quiz.q1"></h3><div class="chips" data-pick="event"></div><label>Или свой вариант<input name="ownEvent" maxlength="60" placeholder="Например, юбилей свадьбы"></label></div>
+<div data-q="2"><h3 data-ask="quiz.q2" data-t="quiz.q2">Расскажите, кого будем радовать?</h3><div class="chips" data-pick="who"></div><label>Расскажите подробнее<textarea name="about" rows="3" maxlength="300" placeholder="Чем увлекается, что любит"></textarea></label></div>
+<div data-q="3"><h3 data-ask="quiz.q3" data-t="quiz.q3">На какой бюджет ориентируемся?</h3><div class="chips" data-pick="budget"></div><p class="ask" data-t="quiz.q3b">Напишите пол и возраст виновника торжества</p><div class="chips two" data-pick="sex"></div><label>Возраст<input name="years" maxlength="30" placeholder="Например, 5 лет"></label></div>
+<div data-q="4"><h3 data-ask="quiz.q4" data-t="quiz.q4">Есть пожелания по цвету, составу или оформлению композиции?</h3><p class="ask" data-t="quiz.q4b">Может быть, это будут любимые мультяшные герои или животные?</p><label>Ваши пожелания<textarea name="wish" rows="4" maxlength="500"></textarea></label>
+<div class="examples"><p data-t="quiz.photos">Если есть примеры — смело присылайте</p><div id="shots"></div><label class="outline add">Добавить фото<input type="file" id="files" accept="image/*" multiple></label><small>До трёх фото</small></div></div>
+<div class="step"><button type="button" class="sub" id="quizBack">← Назад</button><button type="button" class="btn" id="quizNext">Дальше <svg class="ico"><use href="#arrow"/></svg></button></div>
+</div>
+<div id="second" hidden>
+<button class="sub" id="back" type="button">← Изменить выбор</button>
+<p id="total"></p>
+<div id="slot"></div>
+<label>Имя<input name="person" autocomplete="given-name" required maxlength="45"></label>
+<label>Телефон<input type="tel" name="phone" required autocomplete="tel" placeholder="+7 900 000-00-00" maxlength="22"></label>
+<label id="commentBox">Комментарий<textarea name="comment" rows="2" maxlength="360" placeholder="Адрес, время и другие пожелания"></textarea></label>
+<input type="text" name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="consent"><input type="checkbox" name="agree" required><span>Согласен на <a href="/consent.html" target="_blank">обработку персональных данных</a></span></label>
+<button class="btn" id="send">Отправить заявку</button>
+</div>
+<div role="alert" class="error" id="error"></div>
+</form>
+<div id="thanks" hidden><h3 data-t="done.title">Спасибо, заявка принята!</h3><p data-t="done.text">Я свяжусь с вами, чтобы согласовать детали. На связи ежедневно с 10:00 до 20:00.</p><button class="outline" id="done">Вернуться на сайт</button></div>
+</div>
+</div>
+</dialog>
+</body></html>
