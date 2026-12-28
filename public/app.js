@@ -52,12 +52,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
 /* Тексты */
 const phrases={
  out:['Пометка «нет в наличии»','Сейчас нет, подберу похожее'],
- note:['Пояснение в карточке с ценой','Если захотите изменить состав, уточню итоговую стоимость отдельно.'],
+ note:['Пояснение в карточке с ценой','При изменении состава пересчитаю цену.'],
  ask:['Пояснение, когда цена по запросу','Предложу варианты и уточню стоимость после обсуждения.'],
  plain:['Пояснение к позиции без фото','Уточню наличие и состав перед заказом. Количество можно указать в комментарии.'],
  pickup:['Самовывоз, пояснение','С 8:00 до 23:00 по договорённости. Скидка 5% по промокоду ЗАБЕРУ.'],
- rate:['Доставка, пояснение','В праздники и для крупных заказов тариф выше. Обсудим его отдельно.'],
- zone:['Пояснение к заявке на фотозону','Расскажите о площадке. Если размеры пока неизвестны, оставьте поле пустым.'],
+ rate:['Доставка, пояснение','В праздники и для крупных заказов тариф выше.'],
+ zone:['Пояснение к заявке на фотозону','Размеры можно сообщить позже.'],
  own:['Название заявки на свою идею','Своя композиция'],closed:['Закрытая дата','На эту дату заказы закрыты. Выберите другой день.']
 }
 const say=key=>site.texts['say.'+key]??phrases[key][1]
@@ -95,11 +95,17 @@ function paintGoods(){
   }
   return b
  }))
- const top=Number(budget.value),data=all.filter(g=>(!active||g.cats.includes(active))&&(!top||g.price&&g.price<=top))
- if(top)data.sort((a,b)=>a.price-b.price)
- $('#result').textContent='Найдено работ — '+data.length
+ const top=Number(budget.value)
+ const selection=all.filter(g=>!active||g.cats.includes(active))
+ const data=top?selection.filter(g=>g.price&&g.price<=top).sort((a,b)=>a.price-b.price):selection
+ const ask=top?selection.filter(g=>!g.price):[]
+ $('#result').textContent=top?(data.length?'В бюджете · '+data.length:ask.length?'По запросу · '+ask.length:'Нет совпадений'):'Найдено работ · '+data.length
  $('#none').hidden=!!data.length
- html('.gallery',data.slice(0,limit).map(g=>'<button class="card'+(g.out?' out':'')+'" data-order="'+g.id+'" data-card="'+g.id+'"><img src="'+esc(small(g.images[0]))+'" width="360" height="480" alt="'+esc(g.title)+'" loading="lazy"><strong>'+esc(g.title)+'</strong><small>'+esc(g.out?say('out'):g.note)+'</small><span>'+priceOf(g)+'<i aria-hidden="true">'+g.colors.map(c=>'<b style="background:'+esc(c)+'"></b>').join('')+'</i>'+ARROW+'</span></button>').join(''))
+ $('#none p').hidden=!!ask.length
+ $('#askPrice').hidden=!ask.length
+ const cards=items=>items.map(g=>'<button class="card'+(g.out?' out':'')+'" data-order="'+g.id+'" data-card="'+g.id+'"><img src="'+esc(small(g.images[0]))+'" width="360" height="480" alt="'+esc(g.title)+'" loading="lazy"><strong>'+esc(g.title)+'</strong><small>'+esc(g.out?say('out'):g.note)+'</small><span>'+priceOf(g)+'<i aria-hidden="true">'+g.colors.map(c=>'<b style="background:'+esc(c)+'"></b>').join('')+'</i>'+ARROW+'</span></button>').join('')
+ html('#priced',cards(data.slice(0,limit)))
+ html('#unpriced',cards(ask))
  $('#more').hidden=data.length<=8
  $('#more').textContent=limit>=data.length?'Свернуть подборку':'Показать ещё '+Math.min(12,data.length-limit)
 }
@@ -107,7 +113,7 @@ $('#more').onclick=()=>{
  const from=limit,all=$('#more').textContent==='Свернуть подборку'
  limit=all?8:limit+12
  paintGoods()
- if(all)$('#tabs').scrollIntoView();else $('.card:nth-child('+(from+1)+')')?.focus({preventScroll:true})
+ if(all)$('#tabs').scrollIntoView();else $('#priced .card:nth-child('+(from+1)+')')?.focus({preventScroll:true})
 }
 budget.onchange=()=>{limit=8;paintGoods()}
 $('#clear').onclick=()=>{budget.value='0';budget.onchange();budget.focus()}
@@ -188,7 +194,7 @@ function quizContext(){
 }
 function availability(){
  const days=(Date.parse(fields.date.value)-Date.parse(today))/86400000
- $('#availability').textContent=days>=0&&days<10?'До праздника меньше 10 дней. Проверю наличие шаров и при необходимости предложу замену в той же гамме.':'После заявки проверю наличие на вашу дату и свяжусь с вами.'
+ $('#availability').textContent=days>=0&&days<10?'До праздника меньше 10 дней. Проверю наличие и при необходимости предложу замену в той же гамме.':'Проверю наличие и свяжусь с вами.'
 }
 fields.date.oninput=availability
 fields.amount.oninput=()=>{fields.amount.value=fields.amount.value.replace(/[^0-9]/g,'');answer.budget=Number(fields.amount.value)?money(Number(fields.amount.value)):''}
@@ -205,6 +211,9 @@ function paintChips(){
  }
 }
 function setView(name){
+ modal.dataset.view=name
+ modal.classList.remove('enlarged')
+ $('#zoomPhoto')?.setAttribute('aria-expanded','false')
  $('#first').hidden=name!=='first';$('#quiz').hidden=name!=='quiz';$('#second').hidden=name!=='second'
  error.textContent=''
  $('.sheet').scrollTop=0;$('.inside').scrollTop=0
@@ -253,7 +262,7 @@ function describe(){
  if(!own())$('#sum').textContent=current==='zone'?'По запросу':priceOf(g)
  const text=current==='zone'?say('zone'):own()?'':g.text||g.group+'. '+say('plain')
  $('#desc').innerHTML=text.split('\n').map(t=>t.trim()?'<p>'+esc(t)+'</p>':'').join('')+(g?.out?'<p><b>'+esc(say('out'))+'.</b></p>':'')
- $('.note').textContent=say(g?.price?'note':'ask')
+ $('.note').textContent=current==='zone'?'':say(g?.price?'note':'ask')
 }
 function openOrder(id,{delivery,event:preset}={}){
  if(busy)return
@@ -271,12 +280,26 @@ function openOrder(id,{delivery,event:preset}={}){
  const k=id==='zone'?zones()[zone].image:g?.images[0],many=g&&g.images.length>1
  $('#picture').innerHTML='<img src="'+esc(k?pic(k):EMPTY)+'" alt="">'+(many?'<div class="mini">'+g.images.map((k,i)=>'<button type="button" data-shot="'+i+'" aria-label="Фото '+(i+1)+'" aria-pressed="'+!i+'"><img src="'+esc(pic(k))+'" alt=""></button>').join('')+'</div>':'')
  $('#picture').classList.toggle('blank',!k)
+ if(k){
+  const zoom=document.createElement('button')
+  zoom.id='zoomPhoto';zoom.type='button';zoom.setAttribute('aria-expanded','false')
+  zoom.setAttribute('aria-label','Развернуть или свернуть фото')
+  zoom.innerHTML='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg>'
+  zoom.onclick=()=>{
+   zoom.setAttribute('aria-expanded',modal.classList.toggle('enlarged'))
+   $('.inside').scrollTop=0
+  }
+  $('#picture').append(zoom)
+  $('#picture>img').alt=$('#title').textContent
+ }
  modal.classList.toggle('asking',id==='own')
  $('#event').hidden=id!=='zone'
  $('#num').hidden=!g?.age;$('#insc').hidden=g?!g.phrase:false
  if(!again)$('#colors').innerHTML='<legend>Цветовая гамма</legend>'+PALETTES.map((label,i)=>'<label><input type="radio" name="shade" value="'+label+'" '+(i?'':'checked')+'>'+label+'</label>').join('')
  $('#colors').hidden=id!=='zone'
  $('#custom').hidden=id!=='zone'||fields.shade.value!=='Своя гамма'
+ $('#phraseLabel').textContent=id==='zone'?'Надпись на фотозоне':'Надпись на шаре'
+ fields.phrase.placeholder=id==='zone'?'Например, наш первый год':'Например, Лизе 6 лет'
  $('#areaLabel').textContent=id==='zone'?'Район оформления':'Получение'
  fillSelect(fields.area,['Решу позже',...(id==='zone'?[]:['Самовывоз']),...site.areas.map(a=>a.name)])
  availability()
@@ -300,14 +323,15 @@ modal.onclick=e=>{if(e.target===modal)closeOrder()}
 modal.oncancel=e=>{if(busy)e.preventDefault()}
 function fail(field,message,box=error){box.textContent=message;field?.focus();box.scrollIntoView({block:'nearest'})}
 function shipping(){
+ $('#time').classList.toggle('hasArea',site.areas.some(a=>a.name===fields.area.value))
  const name=fields.area.value,late=fields.period.value==='night',area=site.areas.some(a=>a.name===name)
  if(current==='zone'){
   $('#when').hidden=true
-  $('#rate').textContent='Приеду на площадку и соберу фотозону на месте. Время монтажа согласуем отдельно.'
+  $('#rate').textContent='Соберу на месте. Время и стоимость согласуем.'
   return
  }
  $('#when').hidden=!area
- $('#rate').textContent=name==='Самовывоз'?site.contacts.address+'. '+say('pickup'):area?'Обычная доставка — '+money(fare(name,late))+'. '+say('rate'):''
+ $('#rate').textContent=name==='Самовывоз'?site.contacts.address+'. '+say('pickup'):area?(late?'Ночью — ':'Днём — ')+money(fare(name,late))+'. '+say('rate'):''
 }
 fields.area.onchange=fields.period.onchange=shipping
 function checkDate(){
@@ -319,10 +343,11 @@ function checkDate(){
 const value=n=>clean(fields[n].value)
 function summary(){
  if(own())return [answer.event||value('ownEvent'),answer.who,answer.budget,value('years')].filter(Boolean).join(' · ')
- return [$('#title').textContent,$('#sum').textContent,!$('#num').hidden&&value('age')&&'цифра '+value('age'),!$('#colors').hidden&&($('#custom').hidden?fields.shade.value:value('palette')),!$('#insc').hidden&&value('phrase')&&'«'+value('phrase')+'»',dateText(fields.date.value),fields.area.value].filter(Boolean).join(' · ')
+ return [$('#title').textContent,$('#sum').textContent,!$('#num').hidden&&value('age')&&'цифра '+value('age'),!$('#colors').hidden&&($('#custom').hidden?fields.shade.value:value('palette')),!$('#insc').hidden&&value('phrase')&&'«'+value('phrase')+'»',dateText(fields.date.value),fields.area.value==='Решу позже'?(current==='zone'?'Район уточним':'Получение уточним'):fields.area.value,
+  !$('#when').hidden&&((fields.period.value==='night'?'ночная доставка ':'доставка ')+money(fare(fields.area.value,fields.period.value==='night')))].filter(Boolean).join(' · ')
 }
 function toContacts(){
- $('#total').textContent=summary();setView('second');fields[own()?'date':'person'].focus({preventScroll:true})
+ $('#total').textContent=summary();setView('second');$('#back').focus({preventScroll:true})
  if(own())$('#sum').textContent='Осталось указать контакты'
 }
 $('#next').onclick=()=>{
@@ -383,7 +408,7 @@ form.onsubmit=async e=>{
    else{describe();$('#total').textContent=summary();error.textContent='Каталог только что обновился. Проверьте описание и отправьте заявку ещё раз.'}
    return
   }
-  form.hidden=true;$('#thanks').hidden=false;current=null
+  form.hidden=true;$('#thanks').hidden=false;modal.dataset.view='thanks';$('.inside').scrollTop=0;current=null
  }catch{troubled(error)}
  finally{
   busy=false;send.textContent='Отправить заявку'
@@ -421,9 +446,10 @@ function showPrize(text,instant){
  r.style.transform='rotate('+angle+'deg)'
  return new Promise(ok=>setTimeout(()=>{$('#prize strong').textContent=text;$('#prize').hidden=false;luck.hidden=true;paintBadge();ok()},instant||calm.matches?0:5100))
 }
-// Кнопка колеса поверх страницы. Прячется у самого колеса, в подвале и после выигрыша
-const badge=$('#spinNow'),near=new Set
-const paintBadge=()=>{badge.hidden=!!window.masterMode||!$('#prize').hidden||$('#wheel').hidden||scrollY<innerHeight*.6||near.size>0}
+// Плавающая кнопка только при достаточном поле справа. На узких экранах она стоит под товарами.
+const badge=$('#spinNow'),near=new Set,wideBadge=matchMedia('(min-width:1360px)')
+const paintBadge=()=>{badge.hidden=!!window.masterMode||!$('#prize').hidden||$('#wheel').hidden||wideBadge.matches&&(scrollY<innerHeight*.6||near.size>0)}
+wideBadge.addEventListener('change',paintBadge)
 const watch=new IntersectionObserver(list=>{for(const e of list)near[e.isIntersecting?'add':'delete'](e.target);paintBadge()})
 watch.observe($('#wheel'));watch.observe($('#contacts'));watch.observe($('#zones .story small'))
 addEventListener('scroll',paintBadge,{passive:true})
@@ -517,7 +543,7 @@ function paint(){
  $('#starts').replaceChildren(...site.quiz.events.map(v=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=()=>openOrder('own',{event:v});return b}),(()=>{const b=document.createElement('button');b.type='button';b.textContent='Другой повод';b.onclick=()=>openOrder('own');return b})())
  html('#faq',site.faq.map((r,i)=>'<details'+(i?'':' open')+'><summary>'+esc(r.q)+'</summary><p>'+esc(r.a)+'</p></details>').join(''))
  html('.quotes',site.reviews.map(r=>'<blockquote>'+(r.image?'<img src="'+esc(pic(r.image))+'" alt="" loading="lazy">':'')+'<p>«'+esc(r.text)+'»</p><cite>'+esc(r.name)+'</cite></blockquote>').join(''))
- paintSections();paintContacts();paintGoods();lookup();paintZones();paintWheel();quote()
+ paintSections();paintContacts();paintGoods();lookup();paintZones();paintWheel();paintBadge();quote()
 }
 function openMaster(){
  if(window.masterMode||location.hash!=='#master')return

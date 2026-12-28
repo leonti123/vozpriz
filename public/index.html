@@ -12,10 +12,10 @@
 <link rel="preload" href="fonts/gogol.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="brand.css?v=4">
+<link rel="stylesheet" href="brand.css?v=6">
 <script src="early.js?v=1"></script>
-<script defer src="data.js?v=2"></script>
-<script defer src="app.js?v=5"></script>
+<script defer src="data.js?v=3"></script>
+<script defer src="app.js?v=7"></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -29,7 +29,7 @@
 <header><div class="wrap bar">
 <a class="signature" href="#top"><img src="img/logo.webp" alt="Воздушные признания" width="74" height="74"><span><b data-t="brand.kind">Интернет-магазин шаров</b><small><svg class="ico"><use href="#pin"/></svg><i data-t="brand.city">Череповец</i></small></span></a>
 <nav id="menu"><a href="#sets" data-t="nav.sets">Каталог</a><a href="#zones" data-t="nav.zones">Фотозоны</a><a href="#idea" data-t="nav.idea">Своя идея</a><a href="#wheel" data-t="nav.wheel">Колесо удачи</a><a href="#about" data-t="nav.about">Обо мне</a><a href="#delivery" data-t="nav.delivery">Доставка</a><a href="#contacts" data-t="nav.contacts">Контакты</a></nav>
-<a class="phone tel" data-panel="contacts" href="#contacts"><svg class="ico"><use href="#phone"/></svg><span></span></a>
+<a class="phone tel" aria-label="Позвонить в студию" data-panel="contacts" href="#contacts"><svg class="ico"><use href="#phone"/></svg><span></span></a>
 <button id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </div></header>
 <main>
@@ -41,8 +41,8 @@
 <div class="intro">
 <img class="word" src="img/mark.webp" width="900" height="481" alt="Воздушные признания, студия аэродизайна">
 <h1 data-t="hero.title">Шары и фотозоны в Череповце</h1>
-<p data-t="hero.text">Соберу композицию в любимых оттенках,
-добавлю имя, цифру и ваше пожелание.</p>
+<p data-t="hero.text">Выберите цифру и надпись для праздника.
+Я соберу композицию и пришлю фото.</p>
 <div class="actions"><a href="#sets" class="btn"><span data-t="hero.button">Выбрать шары</span> <svg class="ico"><use href="#arrow"/></svg></a>
 <button class="sub" data-order="own" data-t="hero.idea">Придумать свою</button></div>
 </div>
@@ -59,16 +59,22 @@
 <div id="parts">
 <section class="wrap section" id="sets">
 <h2><span data-t="sets.title">Шары для</span> <em data-t="sets.script">вашего праздника</em></h2>
-<p class="center" data-t="sets.text">Выберите подборку и бюджет. В карточке можно посмотреть состав и уточнить наличие на вашу дату.</p>
+<p class="center" data-t="sets.text">Выберите повод и бюджет. Откройте фото, чтобы посмотреть состав и выбрать дату.</p>
 <div id="tabs" role="group" aria-label="Подборки"></div>
 <button id="allTabs" class="sub" aria-expanded="false" aria-controls="tabs">Ещё подборки ↓</button>
 <div class="filters">
 <span id="result" aria-live="polite"></span>
 <label><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7h6m4 0h10M2 17h12m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg><select id="budget" aria-label="Бюджет на композицию"><option value="0">Любой бюджет</option><option value="2000">До 2 000 ₽</option><option value="3500">До 3 500 ₽</option><option value="5000">До 5 000 ₽</option><option value="7000">До 7 000 ₽</option></select></label>
 </div>
-<div id="none" hidden><p data-t="sets.none">В этой подборке нет работ в пределах бюджета.</p><button class="sub" id="clear">Снять ограничение по цене</button></div>
-<div class="gallery"></div>
+<div id="none" hidden><p data-t="sets.none">Работ с указанной ценой в этом бюджете пока нет.</p><button class="sub" id="clear">Снять ограничение по цене</button></div>
+<div class="gallery" id="priced"></div>
 <button class="outline" id="more"></button>
+<div id="askPrice" hidden>
+<h3>Стоимость по запросу</h3>
+<p>Выберите композицию, и я уточню, сколько она будет стоить на вашу дату.</p>
+<div class="gallery" id="unpriced"></div>
+</div>
+<a id="spinNow" href="#wheel" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fff"/><circle cx="24" cy="24" r="21" fill="var(--berry)"/><g class="mini-wheel"><circle cx="24" cy="24" r="17" fill="#fff"/><path fill="var(--green)" d="M24 24V7A17 17 0 0 1 38.7 15.5ZM24 24 38.7 32.5A17 17 0 0 1 24 41ZM24 24 9.3 32.5A17 17 0 0 1 9.3 15.5Z"/></g><circle cx="24" cy="24" r="4" fill="var(--berry)"/></svg><span data-t="wheel.badge">Подарок от 1 500 ₽</span></a>
 <details id="price"><summary><b data-t="price.title">Весь прайс студии</b><span data-t="price.text">От отдельных шаров до готовых наборов</span></summary>
 <div class="lookup"><label>Поиск по названию<input type="search" id="search" placeholder="Например, карета"></label>
 <label>Раздел<select id="kind"></select></label></div>
@@ -132,7 +138,6 @@
 </div></section>
 </div>
 </main>
-<a id="spinNow" href="#wheel" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fff"/><circle cx="24" cy="24" r="21" fill="var(--berry)"/><g class="mini-wheel"><circle cx="24" cy="24" r="17" fill="#fff"/><path fill="var(--green)" d="M24 24V7A17 17 0 0 1 38.7 15.5ZM24 24 38.7 32.5A17 17 0 0 1 24 41ZM24 24 9.3 32.5A17 17 0 0 1 9.3 15.5Z"/></g><circle cx="24" cy="24" r="4" fill="var(--berry)"/></svg><span data-t="wheel.badge">Подарок от 1 500 ₽</span></a>
 <footer id="contacts"><div class="wrap"><a href="#top"><img src="img/logo.webp" alt="Воздушные признания, наверх" width="104" height="104"></a>
 <div class="who"><b data-t="contacts.name">Екатерина Потахина</b><small data-t="contacts.kind">Интернет-магазин воздушных шаров</small><small id="hours" data-panel="contacts"></small></div>
 <div class="where" data-panel="contacts"><small data-t="contacts.pickup">Самовывоз по договорённости</small><a id="map" target="_blank" rel="noopener"></a></div>
@@ -148,14 +153,14 @@
 <div id="first">
 <div id="desc"></div>
 <div id="event" hidden><label>Повод<input name="occasion" maxlength="60" placeholder="Например, гендер-пати"></label>
-<label>Где будет праздник?<input name="venue" maxlength="80" placeholder="Дома, в кафе или на улице"></label>
-<label>Размер места для фото<input name="space" maxlength="48" placeholder="Например, стена шириной 3 м"></label></div>
-<label id="num">Цифра на праздник<input name="age" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="Например, 3"></label>
+<label>Площадка<input name="venue" maxlength="80" placeholder="Дом, кафе, зал"></label>
+<label>Размер места<input name="space" maxlength="48" placeholder="Стена 3 м"></label></div>
+<label id="num">Цифра<input name="age" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="Например, 3"></label>
 <fieldset id="colors"><legend>Цветовая гамма</legend></fieldset>
 <label id="custom" hidden>Ваши оттенки<input name="palette" maxlength="70" placeholder="Например, молочный и персиковый"></label>
-<label id="insc">Пожелание для надписи<input name="phrase" maxlength="80" placeholder="Например, София, с днём рождения!"></label>
-<div id="time"><label>Дата праздника<input name="date" type="date"></label>
-<p id="availability" aria-live="polite"></p><label><span id="areaLabel">Получение</span><select name="area"></select></label>
+<label id="insc"><span id="phraseLabel">Надпись на шаре</span><input name="phrase" maxlength="80" placeholder="Например, Лизе 6 лет"></label>
+<div id="time"><label id="dateBox">Дата праздника<input name="date" type="date"></label>
+<label id="areaBox"><span id="areaLabel">Получение</span><select name="area"></select></label><p id="availability" aria-live="polite"></p>
 <label id="when">Время доставки<select name="period"><option value="day">С 9:00 до 21:00</option><option value="night">С 21:00 до 9:00</option></select></label><p id="rate" aria-live="polite"></p></div>
 <p class="note"></p>
 <button class="btn" type="button" id="next">К контактам <svg class="ico"><use href="#arrow"/></svg></button>

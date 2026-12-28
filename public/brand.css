@@ -176,3 +176,143 @@ footer .wrap{gap:20px}footer .legal{flex-direction:row;justify-content:center;ga
  #tabs:not(.expanded) button:nth-child(n+4):not([aria-pressed=true]){display:none}
  #allTabs:not([hidden]){display:block;color:var(--berry);margin:0 auto 15px;padding:6px 12px;font-size:14px}
 }
+
+/* Акцент на работе с каретой и на выборе даты */
+.word{width:63%;margin-bottom:20px}
+.hero h1{max-width:16em;margin:auto;font-size:clamp(31px,3.25vw,48px);font-weight:600;line-height:1.13;text-wrap:balance;letter-spacing:-.035em}
+.intro p{line-height:1.5;text-wrap:balance}
+.art{width:84%;margin-left:5%}
+.print img{aspect-ratio:.86;object-position:50% 48%}
+.print img[src$="/178.webp"]{filter:brightness(1.075) saturate(1.07)}
+.spread{padding-block:clamp(40px,3.65vw,58px)}
+#priced:empty{display:none}
+#askPrice{text-align:center}
+#askPrice h3{font-size:clamp(21px,2vw,29px);font-weight:600}
+#askPrice p{max-width:43em;margin:8px auto 28px;text-wrap:balance}
+#priced:not(:empty)~#askPrice{margin-top:42px;padding-top:30px;border-top:1px dashed var(--line)}
+#none{padding:0 0 12px}
+#none button{margin:0 auto 6px}
+#spinNow{width:60px;height:60px;justify-content:center;padding:4px;right:13px;background:#fff;color:var(--berry);box-shadow:0 4px 16px #50002333}
+#spinNow svg{width:52px;height:52px}
+#spinNow span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#spinNow:focus-visible{outline-offset:1px}
+@media(max-width:1359px){
+ #spinNow{position:static;width:fit-content;height:auto;padding:5px 18px 5px 6px;margin:26px auto 0;background:var(--paper);border:1px solid var(--line);box-shadow:none}
+ #spinNow span{position:static;width:auto;height:auto;clip-path:none}
+ #spinNow svg{width:38px;height:38px}
+}
+#zoomPhoto{display:none}
+#availability,.note,#rate{font-size:13px;line-height:1.45}
+#time{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end}
+#time>*{min-width:0}
+#availability,#when,#rate{grid-column:1/-1}
+#rate:empty{display:none}
+#areaBox select{padding-inline:7px}
+#time.hasArea #areaBox,#time.hasArea:has(#when[hidden]) #dateBox{grid-column:1/-1}
+#time.hasArea #when{grid-column:2;grid-row:1}
+#event{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+#event label:first-child{grid-column:1/-1}
+#event label{min-width:0}
+#time.hasArea #availability{grid-row:2}
+#time.hasArea #areaBox{grid-row:3}
+#first .note{margin:7px 0 15px}
+#total{font-size:15px;line-height:1.55}
+#order .close{background:#fffafa;box-shadow:0 2px 8px #40102722}
+@media(min-width:761px){
+ .sheet{padding:30px 28px}
+ .sheet h2{margin-right:32px;font-size:26px}
+ .sheet label,.sheet legend{margin-top:11px}
+ .sheet .consent{margin:17px 0}
+ .sheet .step{margin-top:20px}
+ #time:not(.hasArea) input{padding-inline:8px}
+}
+@media(max-width:940px) and (min-width:761px){
+ .actions{gap:16px}
+ .actions .btn{padding-inline:18px}
+ .intro p{font-size:14px}
+ .intro p br{display:none}
+ .f2{bottom:2%}
+ .sheet{padding-inline:18px}
+}
+@media(max-width:760px){
+ .word{width:min(59%,265px);margin-bottom:10px}
+ .hero h1{font-size:clamp(23px,6.65vw,31px);max-width:13em}
+ .intro p{font-size:clamp(13px,3.55vw,16px);line-height:1.45;margin:10px 0 16px}
+ .spread{padding:18px 0 29px}
+ .actions{gap:15px}
+ .actions .btn{gap:10px;padding-inline:16px}
+ .art{width:min(85%,365px);margin:29px 0 0}
+ .print span{min-height:44px}
+ .print em{font-size:clamp(16px,4.7vw,21px)}
+ .pin{width:34px;left:-7%}
+ .h3{top:52%;right:-1.6%}
+ .f2{left:-2%;bottom:47%;width:18px}
+ .signature{gap:5px}
+ .signature img{width:48px}
+ #burger{margin-left:4px}
+ #askPrice p{font-size:14px}
+ .filters select{max-width:46vw;font-size:13px}
+ #order{width:min(96%,510px);max-height:96dvh}
+ #order .inside{max-height:96dvh;overscroll-behavior:contain}
+ #order .sheet{padding:17px 18px 20px}
+ #order .close{top:7px;right:7px;width:40px;height:40px}
+ #order #title{font-size:19px;line-height:1.22;font-weight:600;margin-right:33px;text-transform:none}
+ #sum{font-size:17px;line-height:1.3}
+ #order #picture.blank,#order[data-view="second"] #picture,#order[data-view="thanks"] #picture{display:none}
+ #order[data-view="second"] :is(#title,#sum),#order[data-view="thanks"] :is(#title,#sum){display:none}
+ #order[data-view="second"] .sheet{padding-top:7px}
+ #back{font-size:14px;padding-right:32px}
+ #total{padding:10px 12px;margin:4px 0 8px;font-size:14px}
+ #order #thanks{margin-top:14px;padding:8px 0}
+ #thanks h3{padding-right:30px}
+ #order .sheet label{font-size:14px;margin-top:10px}
+ #order .sheet input:not([type=checkbox],[type=radio]),#order .sheet textarea,#order .sheet select{padding:9px 10px;min-height:44px;margin-top:4px}
+ #order .sheet #time :is(input,select){padding-inline:6px}
+ #order .sheet #time #when select{font-size:14px}
+ #order .sheet .consent{font-size:13px;margin:14px 0}
+ #order .btn{padding-block:13px}
+ #order .sheet fieldset label{margin:0}
+ #time{gap:0 8px}
+ #desc p{font-size:14px;line-height:1.42;margin:6px 0}
+ #order #availability{margin-top:8px}
+ #order .sheet #rate{margin-bottom:9px}
+ #order .note{margin:5px 0 12px}
+ #quiz .progress{margin:10px 0 16px}
+ #quiz .ask{margin:16px 0 8px}
+ #quiz .step{margin-top:15px}
+ #order[data-view="first"]:not(.enlarged):has(#picture:not(.blank)) .inside{display:grid;grid-template-columns:104px 1fr;grid-template-rows:auto auto max-content;column-gap:14px;padding:16px 16px 19px}
+ #order[data-view="first"]:not(.enlarged):has(#picture:not(.blank)) .sheet{display:contents}
+ #order[data-view="first"]:not(.enlarged) #picture{grid-area:1/1/3/2;border-radius:10px;overflow:hidden}
+ #order[data-view="first"]:not(.enlarged) #picture>img{width:100%;height:auto;aspect-ratio:3/4;max-height:none}
+ #order[data-view="first"]:not(.enlarged) .mini{display:none}
+ #order[data-view="first"]:not(.enlarged) #title{grid-area:1/2;align-self:end;margin-top:12px}
+ #order[data-view="first"]:not(.enlarged) #sum{grid-area:2/2;align-self:start;margin-bottom:12px}
+ #order[data-view="first"]:not(.enlarged) #request{grid-column:1/-1;min-width:0;margin-top:7px}
+ #zoomPhoto{display:grid;place-items:end;position:absolute;inset:0;width:100%;height:100%;color:var(--wine);padding:4px}
+ #zoomPhoto:focus-visible{outline-offset:-3px}
+ #zoomPhoto svg{width:32px;height:32px;background:#fff;border-radius:50%;padding:6px;box-shadow:0 2px 5px #0001}
+ #order.enlarged #picture>img{max-height:68dvh;object-fit:contain}
+ #order.enlarged #zoomPhoto .plus{display:none}
+ #order.enlarged #zoomPhoto{bottom:auto;height:100%}
+ #order.enlarged .mini{position:relative;z-index:1}
+}
+@media(max-width:370px){
+ .signature{font-size:11px}
+ .signature img{width:40px}
+ .hero .actions{gap:10px}
+ .actions .btn,.actions .sub{font-size:12px}
+ .actions .btn{padding-inline:11px}
+ .intro p br{display:none}
+ .intro p{padding:0 6px}
+ #time,#event{display:block}
+ #order[data-view="first"]:not(.enlarged):has(#picture:not(.blank)) .inside{grid-template-columns:80px 1fr;gap:0 10px;padding-inline:12px}
+ #order #title{font-size:17px}
+ #order[data-view="first"]:not(.enlarged) #title{margin-top:5px}
+ #desc p{font-size:13px}
+ #order .sheet label{margin-top:7px}
+ #order #availability,#order .note{font-size:12px}
+ #order .sheet input:not([type=checkbox],[type=radio]),#order .sheet select{margin-top:2px}
+ #order .note{margin-bottom:8px}
+ .filters select{font-size:12px;padding-left:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.print,.btn,.card{transition:none}}
