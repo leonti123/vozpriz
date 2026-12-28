@@ -368,7 +368,7 @@ async function post(data){
  // Повтор той же заявки после обрыва связи не создаёт вторую
  const same=JSON.stringify({...data,base:0})
  if(same!==sentAs||!event){event=crypto.randomUUID();sentAs=same}
- const res=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,event}),signal:AbortSignal.timeout(40000)})
+ const res=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...{...data,event},source:window.bookSource}),signal:AbortSignal.timeout(40000)})
  if(res.status===409)return null
  const out=res.ok&&await res.json()
  if(!out||!out.ok)throw Error(res.status)
