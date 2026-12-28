@@ -72,14 +72,27 @@ const html=(sel,text)=>{if(painted[sel]!==text)$(sel).innerHTML=painted[sel]=tex
 /* Каталог */
 let active='',limit=8
 const budget=$('#budget'),search=$('#search'),kind=$('#kind')
-const shown=()=>site.goods.filter(g=>!g.hidden)
+const visibleGood=g=>g&&!g.hidden&&!(site.seasons||[]).some(r=>g.cats.includes(r.cat)&&r.month!==Number(today.slice(5,7)))
+const shown=()=>site.goods.filter(visibleGood)
+const tabsButton=$('#allTabs')
+function expandTabs(open){
+ $('#tabs').classList.toggle('expanded',open)
+ tabsButton.setAttribute('aria-expanded',open)
+ tabsButton.textContent=open?'Свернуть подборки ↑':'Ещё подборки ↓'
+}
+tabsButton.onclick=()=>{const open=tabsButton.getAttribute('aria-expanded')!=='true';expandTabs(open);if(!open)$('#tabs').scrollIntoView({block:'nearest'})}
 function paintGoods(){
  const all=shown().filter(g=>g.images.length),cats=site.cats.filter(c=>all.some(g=>g.cats.includes(c)))
+ tabsButton.hidden=cats.length<=2
  if(!cats.includes(active))active=''
  $('#tabs').replaceChildren(...['',...cats].map(c=>{
   const b=document.createElement('button')
   b.type='button';b.textContent=c||'Все';b.setAttribute('aria-pressed',c===active)
-  b.onclick=()=>{active=c;limit=8;paintGoods()}
+  b.onclick=()=>{
+   const collapse=$('#tabs').classList.contains('expanded')&&innerWidth<=760
+   active=c;limit=8;expandTabs(false);paintGoods()
+   if(collapse)$('#tabs').scrollIntoView({block:'nearest'})
+  }
   return b
  }))
  const top=Number(budget.value),data=all.filter(g=>(!active||g.cats.includes(active))&&(!top||g.price&&g.price<=top))
@@ -159,14 +172,35 @@ $('#ship').onclick=()=>openOrder('own',{delivery:true})
 
 /* Заявка */
 const form=$('#request'),modal=$('#order'),fields=form.elements,error=$('#error')
-const PALETTES=['Как на фото','Пудровая','Небесная','Фисташковая','Своя'],SWATCH=['','#edadbc','#a7d5f1','#c4dc7b','']
+const PALETTES=['Как на фото','Своя гамма']
+const specialEvents=[
+ {match:/выписк|роддом/i,question:'Кого встречаем из роддома?',options:['Маму с дочкой','Маму с сыном','Маму с двойней','Сюрприз для мамы'],hint:'Например, имя малыша и где будем встречать семью',wish:'Можно добавить имя малыша, дату рождения или слова для мамы.'},
+ {match:/гендер/i,question:'Как вы хотите узнать пол малыша?',options:['Шар-сюрприз','Коробка с шарами','Игра в крестики-нолики','Только оформление'],hint:'Где пройдёт праздник и как хотите устроить сюрприз?',wish:'Расскажите, какие цвета подойдут для праздника. Пол малыша здесь указывать не нужно.'},
+ {match:/свад|бракосочет/i,question:'Что оформить к свадьбе?',options:['Зал','Фотозону','Место церемонии','Подарок молодожёнам'],hint:'Например, название площадки и стиль свадьбы',wish:'Можно указать цвета свадьбы, имена пары и дату для надписи.'}
+]
+function quizContext(){
+ const special=specialEvents.find(x=>x.match.test(answer.event||fields.ownEvent.value))
+ $('[data-ask="quiz.q2"]').textContent=special?.question||wording('quiz.q2')
+ fields.about.placeholder=special?.hint||'Чем увлекается, что любит'
+ $('#demographics').hidden=!!special
+ $('[data-t="quiz.q4b"]').textContent=special?.wish||wording('quiz.q4b')
+ return special
+}
+function availability(){
+ const days=(Date.parse(fields.date.value)-Date.parse(today))/86400000
+ $('#availability').textContent=days>=0&&days<10?'До праздника меньше 10 дней. Проверю наличие шаров и при необходимости предложу замену в той же гамме.':'После заявки проверю наличие на вашу дату и свяжусь с вами.'
+}
+fields.date.oninput=availability
+fields.amount.oninput=()=>{fields.amount.value=fields.amount.value.replace(/[^0-9]/g,'');answer.budget=Number(fields.amount.value)?money(Number(fields.amount.value)):''}
+
 let current=null,busy=false,event=null,sentAs='',step=1,shots=[]
 const answer={event:'',who:'',budget:'',sex:''}
 const own=()=>current==='own'
 const option=(name,value,on)=>{const b=document.createElement('button');b.type='button';b.textContent=value;b.dataset.value=value;b.setAttribute('aria-pressed',on);b.onclick=()=>{answer[name]=answer[name]===value?'':value;paintChips();error.textContent=''};return b}
 function paintChips(){
+ const special=quizContext()
  for(const box of $$('[data-pick]')){
-  const name=box.dataset.pick,list={event:site.quiz.events,who:site.quiz.who,budget:site.quiz.budgets,sex:['Мальчик / мужчина','Девочка / женщина']}[name]
+  const name=box.dataset.pick,list={event:site.quiz.events,who:special?.options||site.quiz.who,sex:['Мальчик','Девочка','Мужчина','Женщина']}[name]
   box.replaceChildren(...list.map(v=>option(name,v,answer[name]===v)))
  }
 }
@@ -175,7 +209,13 @@ function setView(name){
  error.textContent=''
  $('.sheet').scrollTop=0;$('.inside').scrollTop=0
 }
+let quizEvent=''
 function showStep(n){
+ if(n===2){
+  const next=answer.event||fields.ownEvent.value
+  if(quizEvent!==next){answer.who=answer.sex=fields.years.value=fields.about.value='';quizEvent=next}
+  paintChips()
+ }
  step=n
  $$('#quiz [data-q]').forEach(el=>{el.hidden=Number(el.dataset.q)!==n})
  $$('.progress i').forEach((el,i)=>el.classList.toggle('on',i<n))
@@ -218,8 +258,8 @@ function describe(){
 function openOrder(id,{delivery,event:preset}={}){
  if(busy)return
  const g=typeof id==='number'?good(id):null
- if(typeof id==='number'&&!g||id==='zone'&&!zones().length)return
- const again=current===id
+ if(typeof id==='number'&&!visibleGood(g)||id==='zone'&&!zones().length)return
+ const again=current===id&&id!=='zone'
  if(!again){
   const keep=['person','phone'].map(n=>[n,fields[n].value])
   form.reset();keep.forEach(([n,v])=>{fields[n].value=v})
@@ -234,10 +274,12 @@ function openOrder(id,{delivery,event:preset}={}){
  modal.classList.toggle('asking',id==='own')
  $('#event').hidden=id!=='zone'
  $('#num').hidden=!g?.age;$('#insc').hidden=g?!g.phrase:false
- const first=g?g.images.length?'Как на фото':'Как в каталоге':'На выбор студии',label=i=>i?PALETTES[i]:first
- if(!again)$('#colors').innerHTML='<legend>Цветовая гамма</legend>'+PALETTES.map((_,i)=>'<label><input type="radio" name="shade" value="'+label(i)+'" '+(i?'':'checked')+'>'+(SWATCH[i]?'<i style="background:'+SWATCH[i]+'"></i>':'')+label(i)+'</label>').join('')
- $('#colors').hidden=!!g&&!g.images.length&&g.group!=='Композиции'
- $('#custom').hidden=fields.shade.value!=='Своя'
+ if(!again)$('#colors').innerHTML='<legend>Цветовая гамма</legend>'+PALETTES.map((label,i)=>'<label><input type="radio" name="shade" value="'+label+'" '+(i?'':'checked')+'>'+label+'</label>').join('')
+ $('#colors').hidden=id!=='zone'
+ $('#custom').hidden=id!=='zone'||fields.shade.value!=='Своя гамма'
+ $('#areaLabel').textContent=id==='zone'?'Район оформления':'Получение'
+ fillSelect(fields.area,['Решу позже',...(id==='zone'?[]:['Самовывоз']),...site.areas.map(a=>a.name)])
+ availability()
  $(id==='own'?'#slot':'#first .note')[id==='own'?'append':'before']($('#time'))
  $('#commentBox').hidden=id==='own'
  fields.date.min=today
@@ -251,8 +293,7 @@ document.addEventListener('click',e=>{
  if(shot){$('#picture>img').src=pic(good(current).images[shot.dataset.shot]);$$('[data-shot]').forEach(b=>b.setAttribute('aria-pressed',b===shot))}
  if(target)openOrder(/^\d+$/.test(target.dataset.order)?Number(target.dataset.order):target.dataset.order)
 })
-$('#heroCard').onclick=()=>openOrder(site.heroGood)
-$('#colors').onchange=()=>{$('#custom').hidden=fields.shade.value!=='Своя';if(!$('#custom').hidden)fields.palette.focus()}
+$('#colors').onchange=()=>{$('#custom').hidden=fields.shade.value!=='Своя гамма';if(!$('#custom').hidden)fields.palette.focus()}
 const closeOrder=()=>{if(!busy)modal.close()}
 $('.close').onclick=$('#done').onclick=closeOrder
 modal.onclick=e=>{if(e.target===modal)closeOrder()}
@@ -260,6 +301,11 @@ modal.oncancel=e=>{if(busy)e.preventDefault()}
 function fail(field,message,box=error){box.textContent=message;field?.focus();box.scrollIntoView({block:'nearest'})}
 function shipping(){
  const name=fields.area.value,late=fields.period.value==='night',area=site.areas.some(a=>a.name===name)
+ if(current==='zone'){
+  $('#when').hidden=true
+  $('#rate').textContent='Приеду на площадку и соберу фотозону на месте. Время монтажа согласуем отдельно.'
+  return
+ }
  $('#when').hidden=!area
  $('#rate').textContent=name==='Самовывоз'?site.contacts.address+'. '+say('pickup'):area?'Обычная доставка — '+money(fare(name,late))+'. '+say('rate'):''
 }
@@ -286,6 +332,7 @@ $('#next').onclick=()=>{
 }
 $('#quizNext').onclick=()=>{
  if(step===1&&!answer.event&&!value('ownEvent'))return fail(null,'Выберите событие или впишите своё.')
+ if(step===3&&!answer.budget)return fail(fields.amount,'Укажите, на какую сумму подобрать варианты.')
  if(step<4)showStep(step+1);else toContacts()
 }
 $('#quizBack').onclick=()=>showStep(step-1)
@@ -320,10 +367,10 @@ form.onsubmit=async e=>{
  if(!okPhone(phone))return fail(fields.phone,'Проверьте номер, в нём 11 цифр, например +7 900 000-00-00.')
  if(!fields.agree.checked)return fail(fields.agree,'Отметьте согласие на обработку данных.')
  const g=good(current)
- const what=own()?{type:'own',event:answer.event,ownEvent:value('ownEvent'),who:answer.who,about:value('about'),budget:answer.budget,sex:answer.sex,years:value('years'),wish:value('wish')}:
+ const what=own()?{type:'own',event:answer.event,ownEvent:value('ownEvent'),who:answer.who,about:value('about'),budget:answer.budget,sex:$('#demographics').hidden?'':answer.sex,years:$('#demographics').hidden?'':value('years'),wish:value('wish')}:
   {...(g?{type:'good',id:g.id}:{type:'zone',title:zones()[zone].title,occasion:value('occasion'),venue:value('venue'),space:value('space')}),age:$('#num').hidden?'':value('age'),shade:$('#colors').hidden?'':$('#custom').hidden?fields.shade.value:value('palette'),phrase:$('#insc').hidden?'':value('phrase')}
  const area=site.areas.some(a=>a.name===fields.area.value)
- const data={base:rev,qty:1,consent:CONSENT,website:fields.website.value,name,phone,what,date:fields.date.value,area:fields.area.value,night:area&&fields.period.value==='night',comment:own()?'':value('comment'),...(own()&&shots.length?{images:shots}:{})}
+ const data={base:rev,qty:1,consent:CONSENT,website:fields.website.value,name,phone,what,date:fields.date.value,area:fields.area.value,night:current!=='zone'&&area&&fields.period.value==='night',comment:own()?'':value('comment'),...(own()&&shots.length?{images:shots}:{})}
  busy=true;error.textContent=''
  const send=$('#send');send.textContent='Отправляю…'
  for(const el of fields)el.disabled=true
@@ -331,7 +378,7 @@ form.onsubmit=async e=>{
   if(!await post(data)){
    await renew()
    const now=typeof current==='number'&&good(current)
-   if(typeof current==='number'&&(!now||now.hidden))error.textContent='Эту композицию только что убрали из каталога. Закройте окно и выберите другую.'
+   if(typeof current==='number'&&!visibleGood(now))error.textContent='Эту композицию только что убрали из каталога. Закройте окно и выберите другую.'
    else if(current==='zone'&&!zones().length)error.textContent='Фотозоны только что изменились. Закройте окно и выберите пример заново.'
    else{describe();$('#total').textContent=summary();error.textContent='Каталог только что обновился. Проверьте описание и отправьте заявку ещё раз.'}
    return
@@ -378,7 +425,7 @@ function showPrize(text,instant){
 const badge=$('#spinNow'),near=new Set
 const paintBadge=()=>{badge.hidden=!!window.masterMode||!$('#prize').hidden||$('#wheel').hidden||scrollY<innerHeight*.6||near.size>0}
 const watch=new IntersectionObserver(list=>{for(const e of list)near[e.isIntersecting?'add':'delete'](e.target);paintBadge()})
-watch.observe($('#wheel'));watch.observe($('#contacts'))
+watch.observe($('#wheel'));watch.observe($('#contacts'));watch.observe($('#zones .story small'))
 addEventListener('scroll',paintBadge,{passive:true})
 const full=p=>p.title+(p.small?' '+p.small:'')
 luck.onsubmit=async e=>{
@@ -459,7 +506,11 @@ function paint(){
  document.body.dataset.head=site.look.font
  $$('[data-img]').forEach(el=>{const src=pic(site.images[el.dataset.img]);if(el.getAttribute('src')!==src)el.src=src})
  const h=good(site.heroGood)
- $('#heroCard em').textContent=h?.title||'';$('#heroCard b').textContent=h?priceOf(h):'';$('#heroCard img').alt=h?.title||''
+ const featured=visibleGood(h)?h:shown().find(g=>g.images.length)
+ $('#heroCard').hidden=!featured
+ if(featured&&featured!==h)$('#heroCard img').src=pic(featured.images[0])
+ $('#heroCard').onclick=()=>featured&&openOrder(featured.id)
+ $('#heroCard em').textContent=featured?.title||'';$('#heroCard b').textContent=featured?priceOf(featured):'';$('#heroCard img').alt=featured?.title||''
  fillSelect(kind,[['','Все разделы'],...site.groups.filter(g=>shown().some(x=>x.group===g))])
  const names=site.areas.map(a=>a.name)
  fillSelect(place,[...names,'Самовывоз']);fillSelect(fields.area,['Решу позже','Самовывоз',...names])
@@ -472,7 +523,7 @@ function openMaster(){
  if(window.masterMode||location.hash!=='#master')return
  window.masterMode=true
  const css=document.createElement('link'),js=document.createElement('script')
- css.rel='stylesheet';css.href='master.css?v=1';js.src='master.js?v=2'
+ css.rel='stylesheet';css.href='master.css?v=1';js.src='master.js?v=3'
  js.onerror=()=>{window.masterMode=false}
  document.head.append(css,js)
 }

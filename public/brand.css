@@ -159,3 +159,20 @@ footer .wrap{gap:20px}footer .legal{flex-direction:row;justify-content:center;ga
 @media(prefers-reduced-motion:reduce){.mini-wheel{animation:none}}
 @media(max-width:760px){#spinNow{right:12px;bottom:12px;padding:4px 15px 4px 4px;font-size:13px;gap:8px}#spinNow svg{width:40px;height:40px}}
 @media(max-width:760px){#spinNow{padding:3px;border-width:0;background:#fff}#spinNow svg{width:50px;height:50px}#spinNow span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+#availability{font-size:14px;line-height:1.55;margin-top:10px;color:var(--berry)}
+#demographics .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#demographics button{text-align:center}
+.snap img,.snap:first-child img{object-fit:contain;background:#fffefa}
+.snap span{line-height:1;text-align:center}
+#spinNow span{white-space:nowrap}
+@media(max-width:760px){
+ #tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+ #tabs button{padding:9px 12px;font-size:13px}
+ .snap span{font-size:17px}
+}
+.card img[src*="/vk"],.card img[src$="/162.webp"]{object-fit:contain;background:white}
+#allTabs{display:none}
+@media(max-width:760px){
+ #tabs:not(.expanded) button:nth-child(n+4):not([aria-pressed=true]){display:none}
+ #allTabs:not([hidden]){display:block;color:var(--berry);margin:0 auto 15px;padding:6px 12px;font-size:14px}
+}

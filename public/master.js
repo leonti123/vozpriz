@@ -423,7 +423,7 @@ const VIEWS={
    ['goods','Композиции и прайс',site.goods.filter(g=>!g.hidden).length+' на сайте, '+site.goods.filter(g=>!g.hidden&&g.images.length).length+' с фото'],
    ['cats','Поводы и разделы',site.cats.join(', ')],
    ['zones','Фотозоны',site.zones.filter(z=>!z.hidden).length+' на сайте'],
-   ['quiz','Вопросы «Своя композиция»','События, для кого, бюджет'],
+   ['quiz','Вопросы «Своя композиция»','События и получатели'],
    ['wheel','Колесо удачи',site.prizes.map(p=>p.title).join(', ')],
    ['delivery','Доставка и закрытые даты','Районы, цены днём и ночью'],
    ['contacts','Контакты','Телефон, адрес, ссылки'],
@@ -443,8 +443,13 @@ const VIEWS={
  }],
  good:['Композиция',goodView],
  cats:['Поводы и разделы',()=>[
-  box('Поводы, кнопки каталога',null,note('Кнопка без композиций с фото на сайте не показывается.'),...site.cats.map((c,i)=>line(c,'Повод',renameList(site.cats,i,site.cats,v=>{site.cats[i]=v;for(const g of site.goods)g.cats=g.cats.map(x=>x===c?v:x);if(active===c)active=v}),arrows(site.cats,i,()=>{change(()=>{site.cats.splice(i,1);for(const g of site.goods)g.cats=g.cats.filter(x=>x!==c)},true);say2('Повод убран, композиции остались.')}))),
+  box('Поводы, кнопки каталога',null,note('Кнопка без композиций с фото на сайте не показывается.'),...site.cats.map((c,i)=>line(c,'Повод',renameList(site.cats,i,site.cats,v=>{site.cats[i]=v;for(const r of site.seasons||[])if(r.cat===c)r.cat=v;for(const g of site.goods)g.cats=g.cats.map(x=>x===c?v:x);if(active===c)active=v}),arrows(site.cats,i,()=>{change(()=>{site.cats.splice(i,1);site.seasons=(site.seasons||[]).filter(r=>r.cat!==c);for(const g of site.goods)g.cats=g.cats.filter(x=>x!==c)},true);say2('Повод убран, композиции остались.')}))),
    button('Добавить повод',()=>change(()=>site.cats.push(freshName(site.cats,'Новый повод')),true),'mWide')),
+  box('Сезонные подборки',null,note('Выберите месяц показа или скройте подборку до нужного момента. Все её товары исчезнут и из других подборок, и из прайса. Сами карточки сохранятся.'),
+   ...site.cats.map(c=>select(c,[[-1,'Круглый год'],[0,'Скрыть'],...['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'].map((m,i)=>[i+1,m])],site.seasons?.find(r=>r.cat===c)?.month??-1,v=>{
+    site.seasons=(site.seasons||[]).filter(r=>r.cat!==c)
+    if(+v>=0)site.seasons.push({cat:c,month:+v})
+   }))),
   box('Разделы прайса',null,...site.groups.map((c,i)=>line(c,'Раздел прайса',renameList(site.groups,i,site.groups,v=>{site.groups[i]=v;for(const g of site.goods)if(g.group===c)g.group=v}),arrows(site.groups,i,site.goods.some(g=>g.group===c)||site.groups.length<2?null:drop(site.groups,i,'Раздел')))),
    button('Добавить раздел',()=>change(()=>site.groups.push(freshName(site.groups,'Новый раздел')),true),'mWide'),note('Удалить можно только пустой раздел.'))]],
  zones:['Фотозоны',()=>[
@@ -456,11 +461,11 @@ const VIEWS={
   note('Тексты самих вопросов меняются в разделе «Все тексты», здесь готовые варианты ответа.'),
   listBox('1. Событие','Первые варианты видны и на странице.',site.quiz.events,'Событие','Новое событие',1),
   listBox('2. Кого радуем','',site.quiz.who,'Кого радуем','Новый вариант',1),
-  listBox('3. Бюджет','',site.quiz.budgets,'Бюджет','Новый бюджет',1)]],
+  note('Вместо готовых сумм покупатель вводит свой бюджет в рублях. Для выписки, свадьбы и гендер-пати вопросы о получателе меняются автоматически.')]],
  wheel:['Колесо удачи',()=>{
   const row=site.sections.find(s=>s.id==='wheel')
   return [check('Показывать колесо на сайте',row.on,v=>{row.on=v}),
-   note('Одна попытка на номер телефона. Подарок сразу виден в разделе «Заявки» и подписывается к следующему заказу с этого номера. Нужно от 3 до 12 подарков.'),
+   note('Одна попытка на номер телефона. Подарок сразу виден в разделе «Заявки» и действует при заказе от 1 500 ₽ с этого номера. Нужно от 3 до 12 подарков.'),
    ...site.prizes.map((p,i)=>box(full(p)||'Подарок',arrows(site.prizes,i,site.prizes.length>3?drop(site.prizes,i,'Подарок'):null),
     field('Подарок',p.title,v=>{p.title=v},{max:26}),field('Мелкая подпись',p.small,v=>{p.small=v},{max:24}),
     select('Как часто выпадает',CHANCES.some(([v])=>v===p.chance)?CHANCES:[...CHANCES,[p.chance,'Как сейчас']],p.chance,v=>{p.chance=Number(v)}))),
