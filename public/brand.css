@@ -186,10 +186,6 @@ footer .wrap{gap:20px}footer .legal{flex-direction:row;justify-content:center;ga
 .print img[src$="/178.webp"]{filter:brightness(1.075) saturate(1.07)}
 .spread{padding-block:clamp(40px,3.65vw,58px)}
 #priced:empty{display:none}
-#askPrice{text-align:center}
-#askPrice h3{font-size:clamp(21px,2vw,29px);font-weight:600}
-#askPrice p{max-width:43em;margin:8px auto 28px;text-wrap:balance}
-#priced:not(:empty)~#askPrice{margin-top:42px;padding-top:30px;border-top:1px dashed var(--line)}
 #none{padding:0 0 12px}
 #none button{margin:0 auto 6px}
 #spinNow{width:60px;height:60px;justify-content:center;padding:4px;right:13px;background:#fff;color:var(--berry);box-shadow:0 4px 16px #50002333}
@@ -250,7 +246,6 @@ footer .wrap{gap:20px}footer .legal{flex-direction:row;justify-content:center;ga
  .signature{gap:5px}
  .signature img{width:48px}
  #burger{margin-left:4px}
- #askPrice p{font-size:14px}
  .filters select{max-width:46vw;font-size:13px}
  #order{width:min(96%,510px);max-height:96dvh}
  #order .inside{max-height:96dvh;overscroll-behavior:contain}
@@ -316,3 +311,9 @@ footer .wrap{gap:20px}footer .legal{flex-direction:row;justify-content:center;ga
  .filters select{font-size:12px;padding-left:22px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.print,.btn,.card{transition:none}}
+.textCard{grid-column:1/-1;border-block:1px dashed var(--line);padding:16px 6px;gap:12px}
+.textCard span{display:grid;gap:2px}
+.textCard strong{color:var(--berry);font-weight:600}
+.textCard small{line-height:1.35}
+.textCard:hover strong{text-decoration:underline;text-underline-offset:4px}
+.card img[src*="/foil-"]{object-fit:contain;background:white;padding:5%}

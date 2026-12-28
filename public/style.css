@@ -24,11 +24,10 @@ nav{gap:clamp(16px,2.4vw,40px)}
 nav a:hover,.sub:hover,footer a:hover{text-decoration:underline;text-underline-offset:6px}
 .phone{gap:9px;color:var(--berry);font-weight:800;font-size:18px}
 #burger{display:none}
-.hero{background:#f4f0f1;position:relative;isolation:isolate;border-block:1px solid var(--berry);overflow:clip}
+.hero{background:#f4f0f1;position:relative;isolation:isolate;overflow:clip}
 .hero:before,.hero:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none}
 .hero:before{background:url(img/paper.webp) left top/43% auto no-repeat;mask-image:radial-gradient(ellipse 42% 75% at 0 0,black,transparent)}
 .hero:after{background:url(img/fold.webp) right top/57% auto no-repeat;transform:rotate(180deg);mask-image:radial-gradient(ellipse 52% 74% at right 0,black,transparent)}
-.edge{position:absolute;inset:0 3.4%;border-inline:1px solid var(--berry)}
 .spread{display:grid;grid-template-columns:53% 47%;align-items:center;position:relative;padding:clamp(48px,4.35vw,64px) 0}
 .intro{text-align:center;position:relative}
 .word{width:89%;margin:0 auto 24px;mix-blend-mode:multiply;filter:brightness(1.075);mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
@@ -189,7 +188,6 @@ footer a:nth-last-child(2){margin:0}
 .phone span{display:none}
 .phone{justify-content:center;border:1px solid var(--line);border-radius:50%;height:42px;width:42px}
 #burger{margin:0 -7px 0 7px}
-.edge{inset-inline:4%}
 .spread{display:flex;flex-direction:column;padding:27px 0 36px}
 .intro{width:100%}
 .word{width:min(82%,370px);margin:0 auto 13px}

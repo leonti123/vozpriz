@@ -11,11 +11,11 @@
 <link rel="preload" href="fonts/montserrat-alternates-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/gogol.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="brand.css?v=6">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="brand.css?v=8">
 <script src="early.js?v=1"></script>
-<script defer src="data.js?v=3"></script>
-<script defer src="app.js?v=7"></script>
+<script defer src="data.js?v=8"></script>
+<script defer src="app.js?v=8"></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -34,15 +34,14 @@
 </div></header>
 <main>
 <section class="hero">
-<div class="edge"></div>
 <div class="spread wrap">
 <svg aria-hidden="true" class="cut h1"><use href="#heart"/></svg><svg aria-hidden="true" class="cut h2"><use href="#heart"/></svg><svg aria-hidden="true" class="cut h3"><use href="#heart"/></svg>
 <svg aria-hidden="true" class="cut f1"><use href="#flower"/></svg><svg aria-hidden="true" class="cut f2"><use href="#flower"/></svg>
 <div class="intro">
 <img class="word" src="img/mark.webp" width="900" height="481" alt="Воздушные признания, студия аэродизайна">
 <h1 data-t="hero.title">Шары и фотозоны в Череповце</h1>
-<p data-t="hero.text">Выберите цифру и надпись для праздника.
-Я соберу композицию и пришлю фото.</p>
+<p data-t="hero.text">Выберите шары и оставьте заявку.
+Свяжусь с вами и уточню детали.</p>
 <div class="actions"><a href="#sets" class="btn"><span data-t="hero.button">Выбрать шары</span> <svg class="ico"><use href="#arrow"/></svg></a>
 <button class="sub" data-order="own" data-t="hero.idea">Придумать свою</button></div>
 </div>
@@ -69,11 +68,6 @@
 <div id="none" hidden><p data-t="sets.none">Работ с указанной ценой в этом бюджете пока нет.</p><button class="sub" id="clear">Снять ограничение по цене</button></div>
 <div class="gallery" id="priced"></div>
 <button class="outline" id="more"></button>
-<div id="askPrice" hidden>
-<h3>Стоимость по запросу</h3>
-<p>Выберите композицию, и я уточню, сколько она будет стоить на вашу дату.</p>
-<div class="gallery" id="unpriced"></div>
-</div>
 <a id="spinNow" href="#wheel" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fff"/><circle cx="24" cy="24" r="21" fill="var(--berry)"/><g class="mini-wheel"><circle cx="24" cy="24" r="17" fill="#fff"/><path fill="var(--green)" d="M24 24V7A17 17 0 0 1 38.7 15.5ZM24 24 38.7 32.5A17 17 0 0 1 24 41ZM24 24 9.3 32.5A17 17 0 0 1 9.3 15.5Z"/></g><circle cx="24" cy="24" r="4" fill="var(--berry)"/></svg><span data-t="wheel.badge">Подарок от 1 500 ₽</span></a>
 <details id="price"><summary><b data-t="price.title">Весь прайс студии</b><span data-t="price.text">От отдельных шаров до готовых наборов</span></summary>
 <div class="lookup"><label>Поиск по названию<input type="search" id="search" placeholder="Например, карета"></label>
@@ -187,7 +181,7 @@
 </div>
 <div role="alert" class="error" id="error"></div>
 </form>
-<div id="thanks" hidden><h3 data-t="done.title">Спасибо за заявку!</h3><p data-t="done.text">Проверю наличие шаров на вашу дату и свяжусь с вами с 10:00 до 20:00. Если чего-то не будет, предложу замену в той же гамме.</p><button class="outline" id="done">Вернуться на сайт</button></div>
+<div id="thanks" hidden><h3 data-t="done.title">Спасибо за заявку!</h3><p data-t="done.text">Проверю наличие шаров на вашу дату и свяжусь с вами в ближайшее время. Отвечаю с 10:00 до 20:00. Если чего-то не будет, предложу гармоничную замену.</p><button class="outline" id="done">Вернуться на сайт</button></div>
 </div>
 </div>
 </dialog>

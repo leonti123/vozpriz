@@ -350,7 +350,7 @@ function goodView(){
     icon('back','Раньше',()=>change(()=>{[g.images[i-1],g.images[i]]=[g.images[i],g.images[i-1]]},true),{disabled:!i}),
     icon('del','Убрать фото',()=>change(()=>g.images.splice(i,1),true))),button('Логотип',()=>stamp(k,id=>change(()=>{g.images[i]=id},true)),'mSmall')))),
    el('div',{class:'mRow'},upload('Добавить фото',ids=>change(()=>g.images.push(...ids.slice(0,15-g.images.length)),true),true),button('Выбрать с сайта',()=>choosePhoto('Фото композиции',id=>change(()=>{if(g.images.length<15)g.images.push(id)},true))))),
-  !g.images.length&&note('Пока фото нет, позиция видна только в разделе «Весь прайс студии». Добавьте фото, и она появится в каталоге.'),
+  !g.images.length&&note('Без фото товар показывается строкой в выбранной подборке. Если подборка не выбрана, он останется только в прайсе.'),
   field('Название',g.title,v=>{g.title=v},{max:70}),
   select('Показывать',STATES,stateOf(g),v=>setState(g,v)),
   number('Цена, ₽',g.price||'',v=>{g.price=Math.max(0,v)},{hint:'Если оставить пустой, на сайте будет «По запросу»'}),
@@ -443,7 +443,7 @@ const VIEWS={
  }],
  good:['Композиция',goodView],
  cats:['Поводы и разделы',()=>[
-  box('Поводы, кнопки каталога',null,note('Кнопка без композиций с фото на сайте не показывается.'),...site.cats.map((c,i)=>line(c,'Повод',renameList(site.cats,i,site.cats,v=>{site.cats[i]=v;for(const r of site.seasons||[])if(r.cat===c)r.cat=v;for(const g of site.goods)g.cats=g.cats.map(x=>x===c?v:x);if(active===c)active=v}),arrows(site.cats,i,()=>{change(()=>{site.cats.splice(i,1);site.seasons=(site.seasons||[]).filter(r=>r.cat!==c);for(const g of site.goods)g.cats=g.cats.filter(x=>x!==c)},true);say2('Повод убран, композиции остались.')}))),
+  box('Поводы, кнопки каталога',null,note('Кнопка появится на сайте, когда в подборке будет хотя бы один видимый товар.'),...site.cats.map((c,i)=>line(c,'Повод',renameList(site.cats,i,site.cats,v=>{site.cats[i]=v;for(const r of site.seasons||[])if(r.cat===c)r.cat=v;for(const g of site.goods)g.cats=g.cats.map(x=>x===c?v:x);if(active===c)active=v}),arrows(site.cats,i,()=>{change(()=>{site.cats.splice(i,1);site.seasons=(site.seasons||[]).filter(r=>r.cat!==c);for(const g of site.goods)g.cats=g.cats.filter(x=>x!==c)},true);say2('Повод убран, композиции остались.')}))),
    button('Добавить повод',()=>change(()=>site.cats.push(freshName(site.cats,'Новый повод')),true),'mWide')),
   box('Сезонные подборки',null,note('Выберите месяц показа или скройте подборку до нужного момента. Все её товары исчезнут и из других подборок, и из прайса. Сами карточки сохранятся.'),
    ...site.cats.map(c=>select(c,[[-1,'Круглый год'],[0,'Скрыть'],...['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'].map((m,i)=>[i+1,m])],site.seasons?.find(r=>r.cat===c)?.month??-1,v=>{

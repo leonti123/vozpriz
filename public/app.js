@@ -82,7 +82,7 @@ function expandTabs(open){
 }
 tabsButton.onclick=()=>{const open=tabsButton.getAttribute('aria-expanded')!=='true';expandTabs(open);if(!open)$('#tabs').scrollIntoView({block:'nearest'})}
 function paintGoods(){
- const all=shown().filter(g=>g.images.length),cats=site.cats.filter(c=>all.some(g=>g.cats.includes(c)))
+ const all=shown().filter(g=>g.images.length||g.cats.length),cats=site.cats.filter(c=>all.some(g=>g.cats.includes(c)))
  tabsButton.hidden=cats.length<=2
  if(!cats.includes(active))active=''
  $('#tabs').replaceChildren(...['',...cats].map(c=>{
@@ -97,15 +97,15 @@ function paintGoods(){
  }))
  const top=Number(budget.value)
  const selection=all.filter(g=>!active||g.cats.includes(active))
+ // Вначале товары основной подборки, затем композиции с этими шарами.
+ if(active)selection.sort((a,b)=>Number(b.cats[0]===active)-Number(a.cats[0]===active))
  const data=top?selection.filter(g=>g.price&&g.price<=top).sort((a,b)=>a.price-b.price):selection
- const ask=top?selection.filter(g=>!g.price):[]
- $('#result').textContent=top?(data.length?'В бюджете · '+data.length:ask.length?'По запросу · '+ask.length:'Нет совпадений'):'Найдено работ · '+data.length
+ $('#result').textContent=top?'В бюджете · '+data.length:'Найдено работ · '+data.length
  $('#none').hidden=!!data.length
- $('#none p').hidden=!!ask.length
- $('#askPrice').hidden=!ask.length
- const cards=items=>items.map(g=>'<button class="card'+(g.out?' out':'')+'" data-order="'+g.id+'" data-card="'+g.id+'"><img src="'+esc(small(g.images[0]))+'" width="360" height="480" alt="'+esc(g.title)+'" loading="lazy"><strong>'+esc(g.title)+'</strong><small>'+esc(g.out?say('out'):g.note)+'</small><span>'+priceOf(g)+'<i aria-hidden="true">'+g.colors.map(c=>'<b style="background:'+esc(c)+'"></b>').join('')+'</i>'+ARROW+'</span></button>').join('')
+ const cards=items=>items.map(g=>!g.images.length?
+  '<button class="row textCard" data-order="'+g.id+'" data-card="'+g.id+'"><span><strong>'+esc(g.title)+'</strong><small>'+esc(g.out?say('out'):g.note)+'</small></span><b>'+priceOf(g)+'</b>'+ARROW+'</button>':
+  '<button class="card'+(g.out?' out':'')+'" data-order="'+g.id+'" data-card="'+g.id+'"><img src="'+esc(small(g.images[0]))+'" width="360" height="480" alt="'+esc(g.title)+'" loading="lazy"><strong>'+esc(g.title)+'</strong><small>'+esc(g.out?say('out'):g.note)+'</small><span>'+priceOf(g)+'<i aria-hidden="true">'+g.colors.map(c=>'<b style="background:'+esc(c)+'"></b>').join('')+'</i>'+ARROW+'</span></button>').join('')
  html('#priced',cards(data.slice(0,limit)))
- html('#unpriced',cards(ask))
  $('#more').hidden=data.length<=8
  $('#more').textContent=limit>=data.length?'Свернуть подборку':'Показать ещё '+Math.min(12,data.length-limit)
 }
@@ -113,7 +113,7 @@ $('#more').onclick=()=>{
  const from=limit,all=$('#more').textContent==='Свернуть подборку'
  limit=all?8:limit+12
  paintGoods()
- if(all)$('#tabs').scrollIntoView();else $('#priced .card:nth-child('+(from+1)+')')?.focus({preventScroll:true})
+ if(all)$('#tabs').scrollIntoView();else $('#priced button:nth-child('+(from+1)+')')?.focus({preventScroll:true})
 }
 budget.onchange=()=>{limit=8;paintGoods()}
 $('#clear').onclick=()=>{budget.value='0';budget.onchange();budget.focus()}
@@ -194,7 +194,7 @@ function quizContext(){
 }
 function availability(){
  const days=(Date.parse(fields.date.value)-Date.parse(today))/86400000
- $('#availability').textContent=days>=0&&days<10?'До праздника меньше 10 дней. Проверю наличие и при необходимости предложу замену в той же гамме.':'Проверю наличие и свяжусь с вами.'
+ $('#availability').textContent=days>=0&&days<10?'До праздника меньше 10 дней. Проверю наличие и при необходимости предложу гармоничную замену.':'Проверю наличие и свяжусь с вами.'
 }
 fields.date.oninput=availability
 fields.amount.oninput=()=>{fields.amount.value=fields.amount.value.replace(/[^0-9]/g,'');answer.budget=Number(fields.amount.value)?money(Number(fields.amount.value)):''}
@@ -549,7 +549,7 @@ function openMaster(){
  if(window.masterMode||location.hash!=='#master')return
  window.masterMode=true
  const css=document.createElement('link'),js=document.createElement('script')
- css.rel='stylesheet';css.href='master.css?v=1';js.src='master.js?v=3'
+ css.rel='stylesheet';css.href='master.css?v=1';js.src='master.js?v=4'
  js.onerror=()=>{window.masterMode=false}
  document.head.append(css,js)
 }
