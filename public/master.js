@@ -298,7 +298,7 @@ async function stamp(key,done){
  let photo,mark
  try{[photo,mark]=await Promise.all([load(pic(key)),load('img/mark.webp')])}catch{return say2('Фото не загрузилось. Попробуйте ещё раз.')}
  const k=Math.min(1,1400/Math.max(photo.naturalWidth,photo.naturalHeight)),W=Math.round(photo.naturalWidth*k),H=Math.round(photo.naturalHeight*k)
- const canvas=el('canvas',{width:W,height:H}),pen=canvas.getContext('2d'),set={x:.5,y:.72,size:52,alpha:60,white:false}
+ const canvas=el('canvas',{width:W,height:H}),pen=canvas.getContext('2d'),set={x:.5,y:.5,size:49,alpha:13,white:false}
  const white=el('canvas',{width:mark.naturalWidth,height:mark.naturalHeight}),wp=white.getContext('2d')
  wp.drawImage(mark,0,0);wp.globalCompositeOperation='source-in';wp.fillStyle='#fff';wp.fillRect(0,0,white.width,white.height)
  const paintIt=()=>{
@@ -313,8 +313,8 @@ async function stamp(key,done){
  const range=(label,name,min,max)=>{const i=el('input',{type:'range',min,max,value:set[name]});i.oninput=()=>{set[name]=Number(i.value);paintIt()};return el('label',{class:'mField'},el('span',{textContent:label}),i)}
  const light=el('input',{type:'checkbox'});light.onchange=()=>{set.white=light.checked;paintIt()}
  picker.replaceChildren(el('div',{class:'mHead'},el('h2',{textContent:'Логотип на фото'}),icon('x','Закрыть',()=>picker.close())),
-  el('div',{class:'mStamp'},canvas,el('div',{},note('Нажмите на фото там, где поставить логотип, или перетащите его.'),range('Размер','size',20,95),range('Насколько заметный','alpha',20,100),el('label',{class:'mCheck'},light,el('span',{textContent:'Белый логотип, для тёмных фото'})),
-   button('Поставить логотип',async()=>{
+  el('div',{class:'mStamp'},canvas,el('div',{},note('На сайте уже есть бледный логотип по центру. Здесь можно добавить второй прямо на фото. Перетащите его в нужное место.'),range('Размер','size',20,95),range('Насколько заметный','alpha',1,100),el('label',{class:'mCheck'},light,el('span',{textContent:'Белый логотип, для тёмных фото'})),
+   button('Добавить второй логотип',async()=>{
     const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.88)),id='up:'+Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('')
     try{await store.addPhoto(id,blob)}catch{return say2('Фото не сохранилось. Проверьте свободное место.')}
     picker.close();done(id);say2('Логотип на месте. Вернуть фото без него можно стрелкой отмены.')

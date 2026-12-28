@@ -47,7 +47,8 @@
     *{box-sizing:border-box}section{width:min(1120px,90%);margin:44px auto}h2{font-size:clamp(26px,4vw,40px);margin:0 0 20px}
     .cards{display:grid;grid-auto-flow:column;grid-auto-columns:min(76vw,290px);gap:18px;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
     article{display:flex;flex-direction:column;gap:12px;scroll-snap-align:start;overflow-wrap:anywhere}
-    img{aspect-ratio:1;width:100%;object-fit:cover;border-radius:20px}strong{font-size:19px}
+    picture{position:relative}picture:after{content:"";position:absolute;inset:0;background:url(/img/mark.webp) center / 49% auto no-repeat;opacity:.13;pointer-events:none}
+    img{display:block;aspect-ratio:1;width:100%;object-fit:cover;border-radius:20px}strong{font-size:19px}
     button,input{font:inherit;padding:12px;border:1px solid;border-radius:12px;background:transparent;color:inherit;cursor:pointer}
     button{margin-top:auto}button:hover{opacity:.76}dialog{border:none;border-radius:20px;max-width:min(420px,95vw);padding:22px;color:#312921;background:#fffcf6}
     dialog::backdrop{background:#0007}form,label{display:grid;gap:8px}form{gap:15px}input{width:100%;min-width:0}label{min-width:0;font-size:16px}
@@ -63,7 +64,7 @@
    f.querySelector('[type=button]').onclick=()=>dialog.close()
    for(const w of data.works){
      const card=document.createElement('article')
-     card.innerHTML='<img loading="lazy" alt=""><strong></strong><span></span><button>Хочу похожее</button>'
+     card.innerHTML='<picture><img loading="lazy" alt=""></picture><strong></strong><span></span><button>Хочу похожее</button>'
      card.querySelector('img').src='/api/works/'+w.id
      card.querySelector('strong').textContent=w.title
      const price=w.price.toLocaleString('ru')+' ₽'

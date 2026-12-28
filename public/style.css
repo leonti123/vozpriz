@@ -48,7 +48,7 @@ h1{font-size:clamp(21px,2.15vw,31px);letter-spacing:-.05em}
 .print b{font-size:17px;font-weight:800;white-space:nowrap}
 .print .ico{transform:rotate(-45deg)}
 .print:hover{transform:rotate(1deg) scale(1.015)}
-.print:before{content:'';position:absolute;top:-15px;left:31%;width:38%;height:39px;background:repeating-linear-gradient(86deg,#bdd675ad 0 2px,#d2e797ad 3px 4px);clip-path:polygon(0 0,100% 0,98% 20%,100% 30%,97% 47%,100% 60%,98% 77%,99% 100%,0 100%,2% 83%,0 70%,2% 55%,0 42%,2% 27%);transform:rotate(-9deg)}
+.print:before{content:'';position:absolute;z-index:2;pointer-events:none;top:-14px;left:31%;width:38%;height:49px;background:repeating-linear-gradient(86deg,#bdd675ad 0 2px,#d2e797ad 3px 4px);clip-path:polygon(0 0,100% 0,98% 20%,100% 30%,97% 47%,100% 60%,98% 77%,99% 100%,0 100%,2% 83%,0 70%,2% 55%,0 42%,2% 27%);transform:rotate(-9deg)}
 .cut{width:24px;height:24px;position:absolute;fill:var(--berry);filter:drop-shadow(4px 6px 3px #37112042);pointer-events:none}
 .h1{left:1%;top:16%;transform:rotate(-15deg)}
 .h2{left:49%;bottom:14%;fill:var(--green);transform:rotate(15deg);width:32px;height:33px}
@@ -203,7 +203,7 @@ h1{font-size:clamp(16px,5.04vw,25px)}
 .print em{font-size:clamp(16px,4.7vw,22px)}
 .print b{font-size:14px}
 .print .ico{width:16px}
-.print:before{height:28px;top:-11px}
+.print:before{height:35px;top:-10px}
 .pin{width:42px;left:-9%}
 .h1{width:17px;top:3%;left:3%}
 .f1{width:24px;left:auto;top:1%;right:4%}

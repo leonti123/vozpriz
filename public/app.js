@@ -104,7 +104,7 @@ function paintGoods(){
  $('#none').hidden=!!data.length
  const cards=items=>items.map(g=>!g.images.length?
   '<button class="row textCard" data-order="'+g.id+'" data-card="'+g.id+'"><span><strong>'+esc(g.title)+'</strong><small>'+esc(g.out?say('out'):g.note)+'</small></span><b>'+priceOf(g)+'</b>'+ARROW+'</button>':
-  '<button class="card'+(g.out?' out':'')+'" data-order="'+g.id+'" data-card="'+g.id+'"><img src="'+esc(small(g.images[0]))+'" width="360" height="480" alt="'+esc(g.title)+'" loading="lazy"><strong>'+esc(g.title)+'</strong><small>'+esc(g.out?say('out'):g.note)+'</small><span>'+priceOf(g)+'<i aria-hidden="true">'+g.colors.map(c=>'<b style="background:'+esc(c)+'"></b>').join('')+'</i>'+ARROW+'</span></button>').join('')
+  '<button class="card'+(g.out?' out':'')+'" data-order="'+g.id+'" data-card="'+g.id+'"><picture class="signed"><img src="'+esc(small(g.images[0]))+'" width="360" height="480" alt="'+esc(g.title)+'" loading="lazy"></picture><strong>'+esc(g.title)+'</strong><small>'+esc(g.out?say('out'):g.note)+'</small><span>'+priceOf(g)+'<i aria-hidden="true">'+g.colors.map(c=>'<b style="background:'+esc(c)+'"></b>').join('')+'</i>'+ARROW+'</span></button>').join('')
  html('#priced',cards(data.slice(0,limit)))
  $('#more').hidden=data.length<=8
  $('#more').textContent=limit>=data.length?'Свернуть подборку':'Показать ещё '+Math.min(12,data.length-limit)
@@ -130,7 +130,7 @@ let zone=0
 const zones=()=>site.zones.filter(z=>!z.hidden)
 function paintZones(){
  const list=zones()
- html('.stack',list.map((z,i)=>'<button class="snap" data-zone="'+i+'"><img src="'+esc(small(z.image))+'" alt="'+esc(z.title)+'" loading="lazy"><span>'+esc(z.title)+'</span></button>').join(''))
+ html('.stack',list.map((z,i)=>'<button class="snap" data-zone="'+i+'"><picture class="signed"><img src="'+esc(small(z.image))+'" alt="'+esc(z.title)+'" loading="lazy"></picture><span>'+esc(z.title)+'</span></button>').join(''))
  turnZone(Math.min(zone,Math.max(0,list.length-1)))
 }
 function turnZone(i){
@@ -549,7 +549,7 @@ function openMaster(){
  if(window.masterMode||location.hash!=='#master')return
  window.masterMode=true
  const css=document.createElement('link'),js=document.createElement('script')
- css.rel='stylesheet';css.href='master.css?v=1';js.src='master.js?v=4'
+ css.rel='stylesheet';css.href='master.css?v=1';js.src='master.js?v=5'
  js.onerror=()=>{window.masterMode=false}
  document.head.append(css,js)
 }

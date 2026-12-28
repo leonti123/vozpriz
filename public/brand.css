@@ -317,3 +317,16 @@ footer .wrap{gap:20px}footer .legal{flex-direction:row;justify-content:center;ga
 .textCard small{line-height:1.35}
 .textCard:hover strong{text-decoration:underline;text-underline-offset:4px}
 .card img[src*="/foil-"]{object-fit:contain;background:white;padding:5%}
+
+/* Фирменная надпись лежит поверх фото, не затрагивая подпись и цену. */
+.signed,.mini button{display:block;position:relative}
+.snap .signed{height:calc(100% - 46px)}
+.snap .signed img{height:100%}
+@media(max-width:760px){.snap .signed{height:calc(100% - 36px)}}
+.signed::after,.mini button::after,#picture:not(.blank)::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:url(img/mark.webp) center / 49% auto no-repeat;opacity:.13
+}
+#picture:not(.blank){display:grid;align-content:center}
+#picture:not(.blank)>img,#picture:not(.blank)::after{grid-area:1/1}
+#picture:not(.blank)::after{position:relative;align-self:stretch;background-size:min(49%,29dvh) auto}
