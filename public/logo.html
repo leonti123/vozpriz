@@ -4,103 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Логотип на фото · Воздушные признания</title>
+<title>Примерка логотипа · Воздушные признания</title>
 <link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="logo.css">
 <link rel="icon" href="img/logo.webp">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4eef2;color:#40192b;font:500 16px/1.45 Montserrat,sans-serif}
-main{width:min(94%,1060px);min-height:100svh;margin:auto;padding:28px 0;display:grid;align-content:center;align-items:center;grid-template-columns:1.15fr 1fr;column-gap:6%;grid-template-areas:"photo title" "photo picks" "photo options" "photo help"}
-header{grid-area:title;align-self:end}
-h1{font:400 clamp(34px,4.7vw,54px)/1 Gogol,cursive;color:#7e1336;margin:0}
-p{margin:0}
-figure{grid-area:photo;position:relative;margin:0;border:8px solid white;width:100%;aspect-ratio:3/4;max-width:63svh;justify-self:center;box-shadow:0 12px 40px #40192b14}
-figure img{display:block;width:100%;height:100%;position:absolute;object-fit:cover}
-figure::after{content:"";position:absolute;inset:0;background:url(img/mark.webp) var(--pos) / var(--size) auto no-repeat;opacity:var(--alpha);pointer-events:none}
-button{color:inherit;background:white;font:inherit;cursor:pointer;border:none;padding:0;touch-action:manipulation}
-button:focus-visible{outline:3px solid #40192b;outline-offset:3px}
-#picks{grid-area:picks;display:flex;align-items:center;gap:12px;margin:12px 0}
-#picks button{width:64px;height:72px;border:3px solid white;border-radius:10px}
-#picks img{display:block;width:100%;height:100%;object-fit:cover;border-radius:7px}
-#picks [aria-pressed=true]{border-color:#7e1336}
-output{margin-left:auto;font-size:15px;text-align:right}
-output b{display:block;font-size:20px;color:#7e1336}
-section{grid-area:options}
-table{border-spacing:6px;margin:-6px;width:calc(100% + 12px);table-layout:fixed}
-th{padding:0;font-size:14px;font-weight:500}
-th[scope=row]{text-align:left}
-td{padding:0}
-td button{font-weight:700;font-size:18px;border-radius:9px;width:100%;height:48px;color:#7e1336}
-td button[aria-pressed=true]{background:#7e1336;color:white}
-@media(hover:hover){td button[aria-pressed=false]:hover{background:#e2edc0}}
-aside{grid-area:help;align-self:start;margin-top:18px;font-size:15px}
-aside p+p{margin-top:12px}
-strong{background:linear-gradient(transparent 55%,#c1d780 55%)}
-@media(max-width:760px){
- main{display:block;max-width:430px;width:92%;padding:12px 0 24px}
- h1{font-size:min(10.6vw,46px)}
- header{text-align:center;margin-bottom:8px}
- figure{max-width:max(236px,35svh);margin:auto;border-width:5px}
- #picks{gap:7px}
- #picks button{width:48px;height:52px}
- output,th{font-size:13px}
- output b{font-size:16px}
- td button{height:44px}
- aside{font-size:14px}
-}
-</style>
+<script defer src="logo.js"></script>
 </head>
 <body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+ <defs>
+  <!-- Отделяем бордовые буквы от салатового штриха и серой тени. -->
+  <filter id="letters" color-interpolation-filters="sRGB">
+   <feColorMatrix type="matrix" values="0 0 0 0 1
+                                        0 0 0 0 1
+                                        0 0 0 0 1
+                                        3.6 -3.6 0 0 -0.07"/>
+   <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+ </defs>
+</svg>
 <main>
-<header><h1>Логотип на фото</h1></header>
-<figure id="preview"><img id="photo" src="img/178.webp" alt="Маленькой принцессе"></figure>
-<div id="picks" role="group" aria-label="Выберите композицию">
-<button data-photo="178" aria-pressed="true"><img src="img/s/178.webp" alt="Маленькой принцессе"></button>
-<button data-photo="199" aria-pressed="false"><img src="img/s/199.webp" alt="Красный бант"></button>
-<button data-photo="188" aria-pressed="false"><img src="img/s/188.webp" alt="Девочка на миллион"></button>
-<output aria-live="polite"></output>
+<header>
+ <h1>Логотип на фото</h1>
+ <p id="guide">Перетащите надпись или коснитесь нужного места на фото.</p>
+</header>
+<div class="studio">
+ <div id="preview" tabindex="0" role="group" aria-label="Положение логотипа" aria-describedby="guide keys">
+  <img id="photo" src="img/178.webp" alt="Маленькой принцессе" draggable="false">
+  <img id="mark" src="img/mark.webp" alt="Воздушные признания" draggable="false">
+ </div>
+ <span hidden id="keys">Перемещайте надпись стрелками. Удерживайте Shift для крупного шага.</span>
+ <div id="picks" role="group" aria-label="Выберите композицию">
+  <button data-photo="178" aria-pressed="true"><img src="img/s/178.webp" alt="Маленькой принцессе"></button>
+  <button data-photo="199" aria-pressed="false"><img src="img/s/199.webp" alt="Красный бант"></button>
+  <button data-photo="188" aria-pressed="false"><img src="img/s/188.webp" alt="Девочка на миллион"></button>
+ </div>
+ <div class="caption"><strong id="current">Вариант №6</strong>
+  <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.8 7M4 4v6h6"/></svg>Сбросить</button>
+ </div>
 </div>
-<section>
-<table aria-label="Варианты логотипа">
-<thead><tr><th></th><th scope="col">Слева</th><th scope="col">По центру</th><th scope="col">Справа</th></tr></thead>
-<tbody></tbody>
-</table>
+<section aria-label="Примерка">
+ <div class="tabs" role="group" aria-label="Режим примерки">
+  <button id="tune" aria-pressed="true" aria-controls="settings">Настроить</button>
+  <button id="examples" aria-pressed="false" aria-controls="presets">9 вариантов</button>
+ </div>
+ <div id="settings">
+  <div class="colors" role="group" aria-label="Цвет логотипа">
+   <button id="color" aria-pressed="true"><i></i>Цветной</button>
+   <button id="white" aria-pressed="false"><i></i>Белый</button>
+  </div>
+  <label for="fade">Прозрачность <output for="fade"></output></label>
+  <input id="fade" type="range" min="0" max="99" value="68">
+  <label for="size">Размер <output for="size"></output></label>
+  <input id="size" type="range" min="15" max="90" value="40">
+ </div>
+ <div id="presets" hidden>
+  <table aria-label="Варианты логотипа">
+   <thead><tr><th></th><th scope="col">Слева</th><th scope="col">По центру</th><th scope="col">Справа</th></tr></thead>
+   <tbody></tbody>
+  </table>
+  <button id="restore" hidden>Вернуть свой вариант</button>
+  <p>Сейчас на сайте <strong>№2</strong>. Любой вариант можно доработать во вкладке «Настроить».</p>
+ </div>
+ <button id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></svg><span>Скопировать настройки</span></button>
+ <p id="status" role="status">Пришлите настройки в ВК. Примерка не меняет фотографии в каталоге.</p>
+ <textarea id="manual" hidden readonly aria-label="Настройки для отправки в ВК" rows="5"></textarea>
+ <details>
+  <summary>Как добавить логотип на новые фото?</summary>
+  <p>В режиме мастера откройте «Композиции и прайс», выберите работу и нажмите «Добавить фото». Загрузите снимок без логотипа и нажмите «Сохранить». Надпись появится автоматически. Кнопка «Логотип» добавит вторую надпись.</p>
+ </details>
 </section>
-<aside>
-<p>Нажмите на номер и сравните надпись на трёх фото. Сейчас на сайте <strong>вариант №2</strong>. Напишите в ВК, какой номер оставить для всех работ.</p>
-<p>В режиме мастера откройте «Композиции и прайс», выберите работу и нажмите «Добавить фото». Загрузите снимок без логотипа и нажмите «Сохранить». Надпись появится сама.</p>
-</aside>
 </main>
-<script>
-const preview=document.querySelector('#preview'), photo=document.querySelector('#photo')
-const thumbs=document.querySelectorAll('#picks button'), output=document.querySelector('output')
-for(const thumb of thumbs)thumb.onclick=()=>{
- for(const t of thumbs)t.setAttribute('aria-pressed',t===thumb)
- photo.src='img/'+thumb.dataset.photo+'.webp'
- photo.alt=thumb.querySelector('img').alt
-}
-const buttons=[]
-const positions=[['слева внизу','5% 98%'],['по центру','center'],['справа внизу','95% 98%']]
-for(const [tone,percent] of [['Бледно',13],['Средне',32],['Ярко',55]]){
- const row=document.querySelector('tbody').insertRow(), label=document.createElement('th')
- label.scope='row'
- label.textContent=tone
- row.append(label)
- for(const [place,pos] of positions){
-  const button=document.createElement('button'), n=buttons.push(button)
-  button.textContent=n
-  button.setAttribute('aria-label','№'+n+', '+place+', '+percent+'%')
-  button.onclick=()=>{
-   for(const b of buttons)b.setAttribute('aria-pressed',b===button)
-   preview.style.setProperty('--pos',pos)
-   preview.style.setProperty('--size',pos==='center'?'49%':'40%')
-   preview.style.setProperty('--alpha',percent/100)
-   output.innerHTML='<b>Вариант №'+n+'</b>'+place+' · '+percent+'%'
-  }
-  row.insertCell().append(button)
- }
-}
-buttons[5].click()
-</script>
 </body>
 </html>
