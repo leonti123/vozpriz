@@ -549,7 +549,7 @@ function openMaster(){
  if(window.masterMode||location.hash!=='#master')return
  window.masterMode=true
  const css=document.createElement('link'),js=document.createElement('script')
- css.rel='stylesheet';css.href='master.css?v=1';js.src='master.js?v=5'
+ css.rel='stylesheet';css.href='master.css?v=1';js.src='master.js?v=6'
  js.onerror=()=>{window.masterMode=false}
  document.head.append(css,js)
 }

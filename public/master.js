@@ -341,10 +341,12 @@ function removeGood(g){
  if(view==='good')go('goods')
  say2('Удалено. Вернуть можно стрелкой отмены.')
 }
+const logoHelp=()=>note('Загружайте фото без логотипа. После сохранения на сайте автоматически появится фирменная надпись. Кнопка «Логотип» нужна только для второй надписи.')
 function goodView(){
  const g=good(arg)
  if(!g)return note('Этой композиции уже нет.')
  return [
+  logoHelp(),
   el('div',{class:'mField'},el('span',{textContent:'Фотографии, первая стоит в каталоге'}),
    el('div',{class:'mShots'},g.images.map((k,i)=>el('div',{},thumb(k),el('span',{class:'mTools'},
     icon('back','Раньше',()=>change(()=>{[g.images[i-1],g.images[i]]=[g.images[i],g.images[i-1]]},true),{disabled:!i}),
@@ -452,7 +454,7 @@ const VIEWS={
    }))),
   box('Разделы прайса',null,...site.groups.map((c,i)=>line(c,'Раздел прайса',renameList(site.groups,i,site.groups,v=>{site.groups[i]=v;for(const g of site.goods)if(g.group===c)g.group=v}),arrows(site.groups,i,site.goods.some(g=>g.group===c)||site.groups.length<2?null:drop(site.groups,i,'Раздел')))),
    button('Добавить раздел',()=>change(()=>site.groups.push(freshName(site.groups,'Новый раздел')),true),'mWide'),note('Удалить можно только пустой раздел.'))]],
- zones:['Фотозоны',()=>[
+ zones:['Фотозоны',()=>[logoHelp(),
   upload('Добавить фотозону',ids=>change(()=>site.zones.unshift({title:'Новая фотозона',text:'',image:ids[0],hidden:false}),true)),
   ...site.zones.map((z,i)=>box(z.title||'Фотозона',arrows(site.zones,i,drop(site.zones,i,'Фотозона')),
    el('div',{class:'mRow'},thumb(z.image),button('Заменить фото',()=>choosePhoto('Фото фотозоны',id=>change(()=>{z.image=id},true))),button('Логотип',()=>stamp(z.image,id=>change(()=>{z.image=id},true)))),

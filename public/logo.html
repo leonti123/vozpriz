@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Логотип на фото · Воздушные признания</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="icon" href="img/logo.webp">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4eef2;color:#40192b;font:500 16px/1.45 Montserrat,sans-serif}
+main{width:min(94%,1060px);min-height:100svh;margin:auto;padding:28px 0;display:grid;align-content:center;align-items:center;grid-template-columns:1.15fr 1fr;column-gap:6%;grid-template-areas:"photo title" "photo picks" "photo options" "photo help"}
+header{grid-area:title;align-self:end}
+h1{font:400 clamp(34px,4.7vw,54px)/1 Gogol,cursive;color:#7e1336;margin:0}
+p{margin:0}
+figure{grid-area:photo;position:relative;margin:0;border:8px solid white;width:100%;aspect-ratio:3/4;max-width:63svh;justify-self:center;box-shadow:0 12px 40px #40192b14}
+figure img{display:block;width:100%;height:100%;position:absolute;object-fit:cover}
+figure::after{content:"";position:absolute;inset:0;background:url(img/mark.webp) var(--pos) / var(--size) auto no-repeat;opacity:var(--alpha);pointer-events:none}
+button{color:inherit;background:white;font:inherit;cursor:pointer;border:none;padding:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid #40192b;outline-offset:3px}
+#picks{grid-area:picks;display:flex;align-items:center;gap:12px;margin:12px 0}
+#picks button{width:64px;height:72px;border:3px solid white;border-radius:10px}
+#picks img{display:block;width:100%;height:100%;object-fit:cover;border-radius:7px}
+#picks [aria-pressed=true]{border-color:#7e1336}
+output{margin-left:auto;font-size:15px;text-align:right}
+output b{display:block;font-size:20px;color:#7e1336}
+section{grid-area:options}
+table{border-spacing:6px;margin:-6px;width:calc(100% + 12px);table-layout:fixed}
+th{padding:0;font-size:14px;font-weight:500}
+th[scope=row]{text-align:left}
+td{padding:0}
+td button{font-weight:700;font-size:18px;border-radius:9px;width:100%;height:48px;color:#7e1336}
+td button[aria-pressed=true]{background:#7e1336;color:white}
+@media(hover:hover){td button[aria-pressed=false]:hover{background:#e2edc0}}
+aside{grid-area:help;align-self:start;margin-top:18px;font-size:15px}
+aside p+p{margin-top:12px}
+strong{background:linear-gradient(transparent 55%,#c1d780 55%)}
+@media(max-width:760px){
+ main{display:block;max-width:430px;width:92%;padding:12px 0 24px}
+ h1{font-size:min(10.6vw,46px)}
+ header{text-align:center;margin-bottom:8px}
+ figure{max-width:max(236px,35svh);margin:auto;border-width:5px}
+ #picks{gap:7px}
+ #picks button{width:48px;height:52px}
+ output,th{font-size:13px}
+ output b{font-size:16px}
+ td button{height:44px}
+ aside{font-size:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Логотип на фото</h1></header>
+<figure id="preview"><img id="photo" src="img/178.webp" alt="Маленькой принцессе"></figure>
+<div id="picks" role="group" aria-label="Выберите композицию">
+<button data-photo="178" aria-pressed="true"><img src="img/s/178.webp" alt="Маленькой принцессе"></button>
+<button data-photo="199" aria-pressed="false"><img src="img/s/199.webp" alt="Красный бант"></button>
+<button data-photo="188" aria-pressed="false"><img src="img/s/188.webp" alt="Девочка на миллион"></button>
+<output aria-live="polite"></output>
+</div>
+<section>
+<table aria-label="Варианты логотипа">
+<thead><tr><th></th><th scope="col">Слева</th><th scope="col">По центру</th><th scope="col">Справа</th></tr></thead>
+<tbody></tbody>
+</table>
+</section>
+<aside>
+<p>Нажмите на номер и сравните надпись на трёх фото. Сейчас на сайте <strong>вариант №2</strong>. Напишите в ВК, какой номер оставить для всех работ.</p>
+<p>В режиме мастера откройте «Композиции и прайс», выберите работу и нажмите «Добавить фото». Загрузите снимок без логотипа и нажмите «Сохранить». Надпись появится сама.</p>
+</aside>
+</main>
+<script>
+const preview=document.querySelector('#preview'), photo=document.querySelector('#photo')
+const thumbs=document.querySelectorAll('#picks button'), output=document.querySelector('output')
+for(const thumb of thumbs)thumb.onclick=()=>{
+ for(const t of thumbs)t.setAttribute('aria-pressed',t===thumb)
+ photo.src='img/'+thumb.dataset.photo+'.webp'
+ photo.alt=thumb.querySelector('img').alt
+}
+const buttons=[]
+const positions=[['слева внизу','5% 98%'],['по центру','center'],['справа внизу','95% 98%']]
+for(const [tone,percent] of [['Бледно',13],['Средне',32],['Ярко',55]]){
+ const row=document.querySelector('tbody').insertRow(), label=document.createElement('th')
+ label.scope='row'
+ label.textContent=tone
+ row.append(label)
+ for(const [place,pos] of positions){
+  const button=document.createElement('button'), n=buttons.push(button)
+  button.textContent=n
+  button.setAttribute('aria-label','№'+n+', '+place+', '+percent+'%')
+  button.onclick=()=>{
+   for(const b of buttons)b.setAttribute('aria-pressed',b===button)
+   preview.style.setProperty('--pos',pos)
+   preview.style.setProperty('--size',pos==='center'?'49%':'40%')
+   preview.style.setProperty('--alpha',percent/100)
+   output.innerHTML='<b>Вариант №'+n+'</b>'+place+' · '+percent+'%'
+  }
+  row.insertCell().append(button)
+ }
+}
+buttons[5].click()
+</script>
+</body>
+</html>
