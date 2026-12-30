@@ -94,7 +94,7 @@ footer .legal a{color:#fff}
 .progress{display:flex;gap:7px;margin:14px 0 22px}
 .progress i{flex:1;height:7px;border-radius:7px;background:#eadce2}.progress .on{background:var(--green)}
 #quiz h3{font-size:21px;line-height:1.35;margin-bottom:16px}
-#quiz .ask{margin:22px 0 10px;font-weight:600}
+#quiz .ask{margin:22px 0 10px;font-weight:600;text-wrap:balance}
 [data-q="4"] h3+.ask{margin-top:0!important}
 .step{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
 .sheet .step .btn{width:auto;min-width:170px}
@@ -283,7 +283,7 @@ footer .wrap{gap:20px}footer .legal{flex-direction:row;justify-content:center;ga
  #order[data-view="first"]:not(.enlarged) #title{grid-area:1/2;align-self:end;margin-top:12px}
  #order[data-view="first"]:not(.enlarged) #sum{grid-area:2/2;align-self:start;margin-bottom:12px}
  #order[data-view="first"]:not(.enlarged) #request{grid-column:1/-1;min-width:0;margin-top:7px}
- #zoomPhoto{display:grid;place-items:end;position:absolute;inset:0;width:100%;height:100%;color:var(--wine);padding:4px}
+ #zoomPhoto{display:grid;place-items:start;position:absolute;inset:0;width:100%;height:100%;color:var(--wine);padding:4px}
  #zoomPhoto:focus-visible{outline-offset:-3px}
  #zoomPhoto svg{width:32px;height:32px;background:#fff;border-radius:50%;padding:6px;box-shadow:0 2px 5px #0001}
  #order.enlarged #picture>img{max-height:68dvh;object-fit:contain}
@@ -319,14 +319,28 @@ footer .wrap{gap:20px}footer .legal{flex-direction:row;justify-content:center;ga
 .card img[src*="/foil-"]{object-fit:contain;background:white;padding:5%}
 
 /* Фирменная надпись лежит поверх фото, не затрагивая подпись и цену. */
+:root{--photo-mark:url(img/mark.webp) 94.4% 97.5% / 36% auto no-repeat}
 .signed,.mini button{display:block;position:relative}
 .snap .signed{height:calc(100% - 46px)}
 .snap .signed img{height:100%}
 @media(max-width:760px){.snap .signed{height:calc(100% - 36px)}}
 .signed::after,.mini button::after,#picture:not(.blank)::after{
  content:"";position:absolute;inset:0;pointer-events:none;
- background:url(img/mark.webp) center / 49% auto no-repeat;opacity:.13
+ background:var(--photo-mark);margin:var(--photo-inset,0)
 }
 #picture:not(.blank){display:grid;align-content:center}
 #picture:not(.blank)>img,#picture:not(.blank)::after{grid-area:1/1}
-#picture:not(.blank)::after{position:relative;align-self:stretch;background-size:min(49%,29dvh) auto}
+#picture:not(.blank)::after{position:relative;align-self:stretch;inset:auto}
+.mini button::after{margin:0}
+@media(min-width:761px){
+ #picture:not(.blank):has(.mini){grid-template-rows:minmax(0,1fr) auto}
+ #picture .mini{position:static;overflow:auto;justify-content:safe center}
+ #picture .mini button{flex:none}
+}
+#otherRecipient:not([hidden]){margin-top:16px}
+[data-q="2"]:has(#otherRecipient:not([hidden])) .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-q="2"]:has(#otherRecipient:not([hidden])) .chips button{text-align:center;padding-inline:5px}
+@media(max-height:730px){
+ [data-q="2"]:has(#otherRecipient:not([hidden])) .chips{gap:6px}
+ [data-q="2"]:has(#otherRecipient:not([hidden])) .chips button{min-height:40px;padding-block:6px}
+}

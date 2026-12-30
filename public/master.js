@@ -298,22 +298,28 @@ async function stamp(key,done){
  let photo,mark
  try{[photo,mark]=await Promise.all([load(pic(key)),load('img/mark.webp')])}catch{return say2('Фото не загрузилось. Попробуйте ещё раз.')}
  const k=Math.min(1,1400/Math.max(photo.naturalWidth,photo.naturalHeight)),W=Math.round(photo.naturalWidth*k),H=Math.round(photo.naturalHeight*k)
- const canvas=el('canvas',{width:W,height:H}),pen=canvas.getContext('2d'),set={x:.5,y:.5,size:49,alpha:13,white:false}
+ const canvas=el('canvas',{width:W,height:H}),pen=canvas.getContext('2d'),set={x:.944,y:.975,size:36,alpha:100,white:false}
  const white=el('canvas',{width:mark.naturalWidth,height:mark.naturalHeight}),wp=white.getContext('2d')
  wp.drawImage(mark,0,0);wp.globalCompositeOperation='source-in';wp.fillStyle='#fff';wp.fillRect(0,0,white.width,white.height)
  const paintIt=()=>{
   const w=W*set.size/100,h=w*mark.naturalHeight/mark.naturalWidth
   pen.globalAlpha=1;pen.shadowBlur=0;pen.fillStyle='#fff';pen.fillRect(0,0,W,H);pen.drawImage(photo,0,0,W,H)
   pen.globalAlpha=set.alpha/100;pen.shadowColor=set.white?'#0008':'#fffc';pen.shadowBlur=W*.012
-  pen.drawImage(set.white?white:mark,set.x*W-w/2,set.y*H-h/2,w,h);pen.globalAlpha=1;pen.shadowBlur=0
+  pen.drawImage(set.white?white:mark,set.x*(W-w),set.y*(H-h),w,h);pen.globalAlpha=1;pen.shadowBlur=0
  }
- const move=e=>{const r=canvas.getBoundingClientRect();set.x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));set.y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));paintIt()}
+ const move=e=>{
+  const r=canvas.getBoundingClientRect(),w=W*set.size/100,h=w*mark.naturalHeight/mark.naturalWidth
+  const position=(point,extent,size)=>extent<=size ? .5 : Math.min(1,Math.max(0,(point-size/2)/(extent-size)))
+  set.x=position((e.clientX-r.left)*W/r.width,W,w)
+  set.y=position((e.clientY-r.top)*H/r.height,H,h)
+  paintIt()
+ }
  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);move(e)}
  canvas.onpointermove=e=>{if(e.buttons)move(e)}
  const range=(label,name,min,max)=>{const i=el('input',{type:'range',min,max,value:set[name]});i.oninput=()=>{set[name]=Number(i.value);paintIt()};return el('label',{class:'mField'},el('span',{textContent:label}),i)}
  const light=el('input',{type:'checkbox'});light.onchange=()=>{set.white=light.checked;paintIt()}
  picker.replaceChildren(el('div',{class:'mHead'},el('h2',{textContent:'Логотип на фото'}),icon('x','Закрыть',()=>picker.close())),
-  el('div',{class:'mStamp'},canvas,el('div',{},note('На сайте уже есть бледный логотип по центру. Здесь можно добавить второй прямо на фото. Перетащите его в нужное место.'),range('Размер','size',20,95),range('Насколько заметный','alpha',1,100),el('label',{class:'mCheck'},light,el('span',{textContent:'Белый логотип, для тёмных фото'})),
+  el('div',{class:'mStamp'},canvas,el('div',{},note('На сайте справа внизу уже есть цветной логотип. Здесь можно добавить второй прямо на фото. Перетащите его в нужное место.'),range('Размер','size',20,95),range('Насколько заметный','alpha',1,100),el('label',{class:'mCheck'},light,el('span',{textContent:'Белый логотип, для тёмных фото'})),
    button('Добавить второй логотип',async()=>{
     const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.88)),id='up:'+Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('')
     try{await store.addPhoto(id,blob)}catch{return say2('Фото не сохранилось. Проверьте свободное место.')}
@@ -341,7 +347,7 @@ function removeGood(g){
  if(view==='good')go('goods')
  say2('Удалено. Вернуть можно стрелкой отмены.')
 }
-const logoHelp=()=>note('Загружайте фото без логотипа. После сохранения на сайте автоматически появится фирменная надпись. Кнопка «Логотип» нужна только для второй надписи.')
+const logoHelp=()=>note('Загружайте фото без логотипа. После сохранения на сайте справа внизу автоматически появится цветной логотип. Кнопка «Логотип» нужна только для второй надписи.')
 function goodView(){
  const g=good(arg)
  if(!g)return note('Этой композиции уже нет.')
@@ -463,7 +469,7 @@ const VIEWS={
   note('Тексты самих вопросов меняются в разделе «Все тексты», здесь готовые варианты ответа.'),
   listBox('1. Событие','Первые варианты видны и на странице.',site.quiz.events,'Событие','Новое событие',1),
   listBox('2. Кого радуем','',site.quiz.who,'Кого радуем','Новый вариант',1),
-  note('Вместо готовых сумм покупатель вводит свой бюджет в рублях. Для выписки, свадьбы и гендер-пати вопросы о получателе меняются автоматически.')]],
+  note('Вместо готовых сумм покупатель вводит свой бюджет в рублях. Для дня рождения, выписки, свадьбы и гендер-пати предусмотрены свои варианты ответа.')]],
  wheel:['Колесо удачи',()=>{
   const row=site.sections.find(s=>s.id==='wheel')
   return [check('Показывать колесо на сайте',row.on,v=>{row.on=v}),

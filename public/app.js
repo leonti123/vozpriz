@@ -176,11 +176,31 @@ place.onchange=quote
 periods.forEach((b,i)=>b.onclick=()=>{night=i;quote()})
 $('#ship').onclick=()=>openOrder('own',{delivery:true})
 
+// При object-fit:contain ставим подпись на сам снимок, исключая поля вокруг него.
+function fitMark(img){
+ const {naturalWidth:w,naturalHeight:h,clientWidth:width,clientHeight:height}=img
+ if(!w||!width||!height)return
+ const style=getComputedStyle(img)
+ if(style.objectFit!=='contain')return
+ const scale=Math.min((width-2*parseFloat(style.paddingLeft))/w,(height-2*parseFloat(style.paddingTop))/h)
+ img.parentElement.style.setProperty('--photo-inset',Math.max(0,(height-h*scale)/2)+'px '+Math.max(0,(width-w*scale)/2)+'px')
+}
+const markObserver=new ResizeObserver(entries=>entries.forEach(e=>fitMark(e.target)))
+document.addEventListener('load',e=>{
+ const img=e.target
+ if(img.matches?.('.signed img,#picture:not(.blank)>img')&&getComputedStyle(img).objectFit==='contain'){
+  markObserver.observe(img)
+  fitMark(img)
+ }
+},true)
+
 /* Заявка */
 const form=$('#request'),modal=$('#order'),fields=form.elements,error=$('#error')
 const PALETTES=['Как на фото','Своя гамма']
+const birthday={match:/день\s+рожд[её]н/i,options:['Девочку','Мальчика','Любимую','Любимого','Маму','Папу','Друга','Подругу','Бабушку','Дедушку']}
 const specialEvents=[
- {match:/выписк|роддом/i,question:'Кого встречаем из роддома?',options:['Маму с дочкой','Маму с сыном','Маму с двойней','Сюрприз для мамы'],hint:'Например, имя малыша и где будем встречать семью',wish:'Можно добавить имя малыша, дату рождения или слова для мамы.'},
+ birthday,
+ {match:/выписк|роддом/i,question:'Кого встречаем из роддома?',options:['Маму с дочкой','Маму с сыном','Маму с двойней','Сюрприз для мамы'],hint:'Например, имя малыша и где будете встречать семью',wish:'Можно добавить метрику малыша (дату и время рождения, вес, рост) и/или слова для мамы.'},
  {match:/гендер/i,question:'Как вы хотите узнать пол малыша?',options:['Шар-сюрприз','Коробка с шарами','Игра в крестики-нолики','Только оформление'],hint:'Где пройдёт праздник и как хотите устроить сюрприз?',wish:'Расскажите, какие цвета подойдут для праздника. Пол малыша здесь указывать не нужно.'},
  {match:/свад|бракосочет/i,question:'Что оформить к свадьбе?',options:['Зал','Фотозону','Место церемонии','Подарок молодожёнам'],hint:'Например, название площадки и стиль свадьбы',wish:'Можно указать цвета свадьбы, имена пары и дату для надписи.'}
 ]
@@ -188,7 +208,12 @@ function quizContext(){
  const special=specialEvents.find(x=>x.match.test(answer.event||fields.ownEvent.value))
  $('[data-ask="quiz.q2"]').textContent=special?.question||wording('quiz.q2')
  fields.about.placeholder=special?.hint||'Чем увлекается, что любит'
- $('#demographics').hidden=!!special
+ const isBirthday=special===birthday
+ $('#otherRecipient').hidden=!isBirthday
+ $('#demographics').hidden=!!special&&!isBirthday
+ $('#gender').hidden=!!special
+ const detailsParent=isBirthday?$('#demographics'):$('[data-q="2"]')
+ if($('#aboutBox').parentElement!==detailsParent)detailsParent.append($('#aboutBox'))
  $('[data-t="quiz.q4b"]').textContent=special?.wish||wording('quiz.q4b')
  return special
 }
@@ -202,7 +227,26 @@ fields.amount.oninput=()=>{fields.amount.value=fields.amount.value.replace(/[^0-
 let current=null,busy=false,event=null,sentAs='',step=1,shots=[]
 const answer={event:'',who:'',budget:'',sex:''}
 const own=()=>current==='own'
-const option=(name,value,on)=>{const b=document.createElement('button');b.type='button';b.textContent=value;b.dataset.value=value;b.setAttribute('aria-pressed',on);b.onclick=()=>{answer[name]=answer[name]===value?'':value;paintChips();error.textContent=''};return b}
+function option(name,value,on){
+ const b=document.createElement('button')
+ b.type='button';b.textContent=value;b.dataset.value=value;b.setAttribute('aria-pressed',on)
+ b.onclick=()=>{
+  answer[name]=answer[name]===value?'':value
+  if(name==='who')fields.ownWho.value=''
+  if(name==='event'&&answer.event)fields.ownEvent.value=''
+  for(const item of b.parentElement.children)item.setAttribute('aria-pressed',item.dataset.value===answer[name])
+  error.textContent=''
+ }
+ return b
+}
+for(const [input,key] of [[fields.ownWho,'who'],[fields.ownEvent,'event']]){
+ input.oninput=()=>{
+  if(!input.value.trim())return
+  answer[key]=''
+  for(const b of $$('[data-pick="'+key+'"] button'))b.setAttribute('aria-pressed','false')
+  error.textContent=''
+ }
+}
 function paintChips(){
  const special=quizContext()
  for(const box of $$('[data-pick]')){
@@ -222,7 +266,7 @@ let quizEvent=''
 function showStep(n){
  if(n===2){
   const next=answer.event||fields.ownEvent.value
-  if(quizEvent!==next){answer.who=answer.sex=fields.years.value=fields.about.value='';quizEvent=next}
+  if(quizEvent!==next){answer.who=answer.sex=fields.ownWho.value=fields.years.value=fields.about.value='';quizEvent=next}
   paintChips()
  }
  step=n
@@ -278,6 +322,7 @@ function openOrder(id,{delivery,event:preset}={}){
  form.hidden=false;$('#thanks').hidden=true
  describe();paintChips();paintShots()
  const k=id==='zone'?zones()[zone].image:g?.images[0],many=g&&g.images.length>1
+ $('#picture').style.removeProperty('--photo-inset')
  $('#picture').innerHTML='<img src="'+esc(k?pic(k):EMPTY)+'" alt="">'+(many?'<div class="mini">'+g.images.map((k,i)=>'<button type="button" data-shot="'+i+'" aria-label="Фото '+(i+1)+'" aria-pressed="'+!i+'"><img src="'+esc(pic(k))+'" alt=""></button>').join('')+'</div>':'')
  $('#picture').classList.toggle('blank',!k)
  if(k){
@@ -308,7 +353,7 @@ function openOrder(id,{delivery,event:preset}={}){
  fields.date.min=today
  if(delivery){fields.area.value=place.value;fields.period.selectedIndex=night}
  shipping()
- if(id==='own'){if(preset)answer.event=preset;paintChips();showStep(preset?2:1)}else setView('first')
+ if(id==='own'){if(preset){answer.event=preset;fields.ownEvent.value=''}paintChips();showStep(preset?2:1)}else setView('first')
  modal.showModal();$('.inside').scrollTop=$('.sheet').scrollTop=0
 }
 document.addEventListener('click',e=>{
@@ -341,8 +386,9 @@ function checkDate(){
  return true
 }
 const value=n=>clean(fields[n].value)
+const recipient=()=>answer.who||($('#otherRecipient').hidden?'':value('ownWho'))
 function summary(){
- if(own())return [answer.event||value('ownEvent'),answer.who,answer.budget,value('years')].filter(Boolean).join(' · ')
+ if(own())return [answer.event||value('ownEvent'),recipient(),answer.budget,value('years')].filter(Boolean).join(' · ')
  return [$('#title').textContent,$('#sum').textContent,!$('#num').hidden&&value('age')&&'цифра '+value('age'),!$('#colors').hidden&&($('#custom').hidden?fields.shade.value:value('palette')),!$('#insc').hidden&&value('phrase')&&'«'+value('phrase')+'»',dateText(fields.date.value),fields.area.value==='Решу позже'?(current==='zone'?'Район уточним':'Получение уточним'):fields.area.value,
   !$('#when').hidden&&((fields.period.value==='night'?'ночная доставка ':'доставка ')+money(fare(fields.area.value,fields.period.value==='night')))].filter(Boolean).join(' · ')
 }
@@ -392,7 +438,7 @@ form.onsubmit=async e=>{
  if(!okPhone(phone))return fail(fields.phone,'Проверьте номер, в нём 11 цифр, например +7 900 000-00-00.')
  if(!fields.agree.checked)return fail(fields.agree,'Отметьте согласие на обработку данных.')
  const g=good(current)
- const what=own()?{type:'own',event:answer.event,ownEvent:value('ownEvent'),who:answer.who,about:value('about'),budget:answer.budget,sex:$('#demographics').hidden?'':answer.sex,years:$('#demographics').hidden?'':value('years'),wish:value('wish')}:
+ const what=own()?{type:'own',event:answer.event,ownEvent:value('ownEvent'),who:recipient(),about:value('about'),budget:answer.budget,sex:$('#gender').hidden?'':answer.sex,years:$('#demographics').hidden?'':value('years'),wish:value('wish')}:
   {...(g?{type:'good',id:g.id}:{type:'zone',title:zones()[zone].title,occasion:value('occasion'),venue:value('venue'),space:value('space')}),age:$('#num').hidden?'':value('age'),shade:$('#colors').hidden?'':$('#custom').hidden?fields.shade.value:value('palette'),phrase:$('#insc').hidden?'':value('phrase')}
  const area=site.areas.some(a=>a.name===fields.area.value)
  const data={base:rev,qty:1,consent:CONSENT,website:fields.website.value,name,phone,what,date:fields.date.value,area:fields.area.value,night:current!=='zone'&&area&&fields.period.value==='night',comment:own()?'':value('comment'),...(own()&&shots.length?{images:shots}:{})}
@@ -549,7 +595,7 @@ function openMaster(){
  if(window.masterMode||location.hash!=='#master')return
  window.masterMode=true
  const css=document.createElement('link'),js=document.createElement('script')
- css.rel='stylesheet';css.href='master.css?v=1';js.src='master.js?v=6'
+ css.rel='stylesheet';css.href='master.css?v=1';js.src='master.js?v=7'
  js.onerror=()=>{window.masterMode=false}
  document.head.append(css,js)
 }

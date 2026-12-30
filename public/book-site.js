@@ -47,7 +47,7 @@
     *{box-sizing:border-box}section{width:min(1120px,90%);margin:44px auto}h2{font-size:clamp(26px,4vw,40px);margin:0 0 20px}
     .cards{display:grid;grid-auto-flow:column;grid-auto-columns:min(76vw,290px);gap:18px;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
     article{display:flex;flex-direction:column;gap:12px;scroll-snap-align:start;overflow-wrap:anywhere}
-    picture{position:relative}picture:after{content:"";position:absolute;inset:0;background:url(/img/mark.webp) center / 49% auto no-repeat;opacity:.13;pointer-events:none}
+    picture{position:relative}picture:after{content:"";position:absolute;inset:0;background:var(--photo-mark);pointer-events:none}
     img{display:block;aspect-ratio:1;width:100%;object-fit:cover;border-radius:20px}strong{font-size:19px}
     button,input{font:inherit;padding:12px;border:1px solid;border-radius:12px;background:transparent;color:inherit;cursor:pointer}
     button{margin-top:auto}button:hover{opacity:.76}dialog{border:none;border-radius:20px;max-width:min(420px,95vw);padding:22px;color:#312921;background:#fffcf6}
